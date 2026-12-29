@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Madinah Masjid | Norcross, GA</title>
+<meta name="description" content="Al-Madinah Masjid, 6014 Goshen Springs Rd, Norcross, Georgia. Daily prayer times, iqamah and Jumuah.">
+<style>
+:root{--ink:#14312b;--deep:#0d4a3c;--paper:#f6f8f4;--line:#cfdad2;--mute:#4d655d;--gold:#e2b65a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+.w{max-width:940px;margin:auto;padding:0 20px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.3rem,8vw,4rem)}
+h2{font-size:1.75rem;margin-bottom:14px}
+header{background:var(--deep);color:#fff;padding:20px 0 60px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:60px}
+nav a{color:#fff;text-decoration:none;padding:8px 0}
+nav a:hover{text-decoration:underline}
+header p{margin-top:14px;color:#d9e9e2;max-width:36em}
+.next{margin-top:28px;font-size:1.15rem;color:var(--gold)}
+.btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:6px;background:var(--gold);color:#1d2a16;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums}
+thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:#dcebe1}tr.on th,tr.on td{font-weight:700}
+.note{color:var(--mute);font-size:.95rem;margin-top:12px}
+footer{padding:28px 0;color:var(--mute);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Main"><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#visit">Visit</a></nav>
+<h1>Al-Madinah Masjid</h1>
+<p>A masjid for the Norcross and north Atlanta community. All are welcome.</p>
+<p class="next" id="next" aria-live="polite"></p>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=6014+Goshen+Springs+Rd+Norcross+GA+30071">Get directions</a>
+</div></header>
+<main>
+<section id="prayer"><div class="w">
+<h2>Prayer times today</h2>
+<p id="date"></p>
+<table><thead><tr><th scope="col">Prayer</th><td>Adhan</td><td>Iqamah</td></tr></thead><tbody id="times"></tbody></table>
+<noscript>Prayer times need JavaScript enabled.</noscript>
+<p class="note" id="note">From the masjid timetable. Shuruq is sunrise, the end of Fajr time.</p>
+</div></section>
+<section id="jumuah"><div class="w">
+<h2>Jumuah</h2>
+<p>Every Friday. Schedule from November.</p>
+<table><tbody>
+<tr><th scope="row">English khutbah</th><td>1:30 to 1:55 PM</td></tr>
+<tr><th scope="row">Announcements, sunnah prayers, adhan and Arabic khutbah</th><td>1:55 to 2:10 PM</td></tr>
+<tr class="on"><th scope="row">Iqamah</th><td>2:10 PM</td></tr>
+</tbody></table>
+</div></section>
+<section id="visit"><div class="w">
+<h2>Visit</h2>
+<address style="font-style:normal">6014 Goshen Springs Rd<br>Norcross, GA 30071</address>
+</div></section>
+</main>
+<footer><div class="w">Al-Madinah Masjid, Norcross, Georgia</div></footer>
+<script>
+// Daily times live in times.csv (24-hour clock). Edit that file to change them.
+const TZ="America/New_York", $=id=>document.getElementById(id);
+const P=[["Fajr",0,1],["Shuruq",2,-1],["Dhuhr",3,4],["Asr",5,6],["Maghrib",7,8],["Isha",9,10]];
+const KHUTBAH="13:30", JUMUAH="14:10"; // Friday English khutbah and iqamah
+const mins=t=>{const [h,m]=t.split(":");return h*60+ +m};
+const name=(p,r)=>r.fri&&p[1]===3?"Jumuah":p[0];
+const fmt=n=>(Math.floor(n/60)%12||12)+":"+String(n%60).padStart(2,"0")+(n<720?" AM":" PM");
+// The timetable assumes clocks change Mar 8 and Nov 1. In years when they change on
+// other dates, shift adhan by an hour and leave iqamah for the masjid to confirm.
+function row(T,y,m,d){
+  let r=T[m+"-"+d]||T["2-28"];
+  const sheet=(m*100+d>=308&&m*100+d<1101)?1:0;
+  const real=new Date(Date.UTC(y,m-1,d,17)).toLocaleTimeString("en-US",{timeZone:TZ,hour12:false,hour:"2-digit"}).startsWith("13")?1:0;
+  const off=(real-sheet)*60;
+  const t=r.map(x=>x+off), fri=new Date(Date.UTC(y,m-1,d)).getUTCDay()===5;
+  if(fri){t[3]=mins(KHUTBAH);t[4]=mins(JUMUAH);}
+  return {off,fri,t};
+}
+function start(T){
+  function draw(){
+    const now=new Date(), [y,m,d]=now.toLocaleDateString("en-CA",{timeZone:TZ}).split("-").map(Number);
+    const cur=mins(now.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}));
+    const a=row(T,y,m,d), n=new Date(Date.UTC(y,m-1,d+1)), b=row(T,n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());
+    const nx=P.find(p=>p[2]>0&&a.t[p[1]]>cur), src=nx?a:b, q=nx||P[0];
+    $("next").textContent="Next: "+name(q,src)+(name(q,src)==="Jumuah"?" khutbah ":nx?" ":" tomorrow ")+fmt(src.t[q[1]])+(src.off&&!(src.fri&&q[1]===3)?"":", iqamah "+fmt(src.t[q[2]]));
+    $("date").textContent=now.toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric",year:"numeric"});
+    $("times").innerHTML=P.map(p=>`<tr class="${p===nx?"on":""}"><th scope="row">${name(p,a)}</th><td>${name(p,a)==="Jumuah"?"Khutbah ":""}${fmt(a.t[p[1]])}</td><td>${p[2]<0?"":a.off&&!(a.fri&&p[1]===3)?"Ask masjid":fmt(a.t[p[2]])}</td></tr>`).join("");
+  }
+  draw();setInterval(draw,30000);
+}
+fetch("times.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(c=>{
+  const T={};c.trim().split(/\r?\n/).slice(1).forEach(l=>{const v=l.split(",");T[v[0]+"-"+v[1]]=v.slice(2).map(mins)});start(T);
+}).catch(()=>{$("date").textContent="Prayer times could not load. Please refresh."});
+</script>
+</body>
+</html>
