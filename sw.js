@@ -1,5 +1,5 @@
 // Saves the site for offline use and fast repeat visits.
-const C="masjid-v2", FILES=["./","times.csv","building-s.webp","mark.webp","marcellus.woff2","figtree.woff2","manifest.json"];
+const C="masjid-v3", FILES=["./","times.csv","building-s.webp","manifest.json"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
