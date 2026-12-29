@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="mark.png">
+<meta property="og:title" content="Al-Madinah Masjid, Norcross">
+<meta property="og:image" content="https://almadinahmasjid.org/masjid.jpg">
 <title>Al-Madinah Masjid | Norcross, GA</title>
 <meta name="description" content="Al-Madinah Masjid, 6014 Goshen Springs Rd, Norcross, Georgia. Daily prayer times, iqamah and Jumuah.">
 <style>
-:root{--ink:#14312b;--deep:#0d4a3c;--paper:#f6f8f4;--line:#cfdad2;--mute:#4d655d;--gold:#e2b65a}
+:root{--ink:#1b2940;--deep:#223a63;--paper:#f7f8fa;--line:#d3d9e3;--mute:#55627a;--gold:#dcc276}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
@@ -14,19 +17,22 @@ body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(2.3rem,8vw,4rem)}
 h2{font-size:1.75rem;margin-bottom:14px}
-header{background:var(--deep);color:#fff;padding:20px 0 60px}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:60px}
+header{background:linear-gradient(rgba(24,42,76,.82),rgba(24,42,76,.72)),var(--deep) url(masjid.jpg) center/cover;color:#fff;padding:16px 0 64px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:64px}
+nav img{display:block;width:52px;height:52px;border-radius:50%}
 nav a{color:#fff;text-decoration:none;padding:8px 0}
 nav a:hover{text-decoration:underline}
-header p{margin-top:14px;color:#d9e9e2;max-width:36em}
+header p{margin-top:14px;color:#e6ebf5;max-width:36em}
 .next{margin-top:28px;font-size:1.15rem;color:var(--gold)}
-.btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:6px;background:var(--gold);color:#1d2a16;font-weight:600;text-decoration:none}
+.btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:6px;background:var(--gold);color:#1b2940;font-weight:600;text-decoration:none}
+.btn.alt{background:none;color:inherit;border:1px solid currentColor;padding:11px 20px;margin-left:10px}
+main a:not(.btn){color:var(--deep)}
 a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 section{padding:52px 0;border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:1.1rem}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:400}
 td{text-align:right;font-variant-numeric:tabular-nums}
-thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:#dcebe1}tr.on th,tr.on td{font-weight:700}
+thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:#e4eaf5}tr.on th,tr.on td{font-weight:700}
 .note{color:var(--mute);font-size:.95rem;margin-top:12px}
 footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -34,11 +40,11 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 </head>
 <body>
 <header><div class="w">
-<nav aria-label="Main"><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#visit">Visit</a></nav>
+<nav aria-label="Main"><a href="/" aria-label="Al-Madinah Masjid home"><img src="mark.png" alt=""></a><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#quran">Quran program</a><a href="#donate">Donate</a><a href="#visit">Visit</a></nav>
 <h1>Al-Madinah Masjid</h1>
 <p>A masjid for the Norcross and north Atlanta community. All are welcome.</p>
 <p class="next" id="next" aria-live="polite"></p>
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=6014+Goshen+Springs+Rd+Norcross+GA+30071">Get directions</a>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=6014+Goshen+Springs+Rd+Norcross+GA+30071">Get directions</a><a class="btn alt" href="#donate">Donate</a>
 </div></header>
 <main>
 <section id="prayer"><div class="w">
@@ -57,9 +63,24 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 <tr class="on"><th scope="row">Iqamah</th><td>2:10 PM</td></tr>
 </tbody></table>
 </div></section>
+<section id="quran"><div class="w">
+<h2>Quran program for boys</h2>
+<p>Ages 7 to 12. Students learn to read the Quran.</p>
+<table><tbody>
+<tr><th scope="row">Day</th><td>Saturdays</td></tr>
+<tr><th scope="row">Time</th><td>11:30 AM to 2:00 PM</td></tr>
+<tr><th scope="row">Cost</th><td>$40 per month</td></tr>
+<tr><th scope="row">Enroll</th><td><a href="tel:+16789256787">(678) 925-6787</a></td></tr>
+</tbody></table>
+</div></section>
+<section id="donate"><div class="w">
+<h2>Donate</h2>
+<p>Your donations maintain the masjid, support community programs and help people in need. Give once or monthly, including zakat and sadaqah.</p>
+<a class="btn" href="https://us.mohid.co/ga/atlanta/alm/masjid/online/donation">Donate with Mohid</a><a class="btn alt" href="https://www.paypal.com/fundraiser/charity/1829052">PayPal</a>
+</div></section>
 <section id="visit"><div class="w">
 <h2>Visit</h2>
-<address style="font-style:normal">6014 Goshen Springs Rd<br>Norcross, GA 30071</address>
+<address style="font-style:normal">6014 Goshen Springs Rd<br>Norcross, GA 30071<br><a href="tel:+17706709006">(770) 670-9006</a></address>
 </div></section>
 </main>
 <footer><div class="w">Al-Madinah Masjid, Norcross, Georgia</div></footer>
