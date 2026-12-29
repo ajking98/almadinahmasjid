@@ -4,26 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="mark.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Al-Madinah">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c5795">
+<link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Al-Madinah Masjid, Norcross">
 <meta property="og:image" content="https://almadinahmasjid.org/masjid.jpg">
 <title>Al-Madinah Masjid | Norcross, GA</title>
 <meta name="description" content="Al-Madinah Masjid, 6014 Goshen Springs Rd, Norcross, Georgia. Daily prayer times, iqamah and Jumuah.">
 <style>
-:root{--ink:#1b2940;--deep:#223a63;--paper:#f7f8fa;--line:#d3d9e3;--mute:#55627a;--gold:#dcc276}
+@font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Ruqaa;src:url(arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--ink:#1b2940;--deep:#223a63;--paper:#f7f8fa;--card:#fff;--line:#d3d9e3;--mute:#55627a;--gold:#dcc276;--hit:#e4eaf5;--wa:#e7f9ee;--ground:#22262f}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebf4;--deep:#a9c1ee;--paper:#0f1626;--card:#172136;--line:#2b3750;--mute:#9dabc4;--hit:#22304d;--wa:#10291f}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+body{font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
 .w{max-width:940px;margin:auto;padding:0 20px}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;text-wrap:balance}
-h1{font-size:clamp(2.3rem,8vw,4rem)}
-h2{font-size:1.75rem;margin-bottom:14px}
-header{background:linear-gradient(rgba(24,42,76,.82),rgba(24,42,76,.72)),var(--deep) url(masjid.jpg) center/cover;color:#fff;padding:16px 0 64px}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:64px}
+h1,h2,.biz h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8.6vw,4.3rem)}
+h2{font-size:2rem;margin-bottom:14px}
+header{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:16px 0 0;min-height:660px;--s1:#1c5795;--s2:#3a79b4;--s3:#a6cdea;--lit:1;--stars:0;background:linear-gradient(var(--s1),var(--s2) 52%,var(--s3) 88%)}
+header>.w{position:relative;z-index:3}
+.stars{position:absolute;inset:0 0 35%;opacity:var(--stars);z-index:-2;background:radial-gradient(1.2px 1.2px at 12% 22%,#fff,#fff0),radial-gradient(1.6px 1.6px at 27% 61%,#fff,#fff0),radial-gradient(1px 1px at 38% 14%,#fff,#fff0),radial-gradient(1.4px 1.4px at 49% 44%,#fff,#fff0),radial-gradient(1px 1px at 58% 74%,#fff,#fff0),radial-gradient(1.8px 1.8px at 67% 19%,#fff,#fff0),radial-gradient(1.1px 1.1px at 76% 52%,#fff,#fff0),radial-gradient(1.5px 1.5px at 86% 33%,#fff,#fff0),radial-gradient(1px 1px at 94% 66%,#fff,#fff0);background-size:310px 230px}
+.arc{position:absolute;z-index:-1;left:57%;right:4%;top:34px;height:330px}
+.orb{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px}
+.orb svg{display:block;width:100%;height:100%;overflow:visible}
+.sun{border-radius:50%;background:#ffe9a8;box-shadow:0 0 30px 12px #ffd76a99,0 0 100px 50px #ffcf5c40}
+.bld{position:absolute;z-index:1;bottom:0;right:0;width:min(57%,980px);aspect-ratio:1150/562}
+.bld img{display:block;width:100%;height:100%;filter:brightness(var(--lit)) saturate(calc(.55 + .45*var(--lit)));transition:filter 2s;-webkit-mask-image:linear-gradient(90deg,#0000,#000 5%);mask-image:linear-gradient(90deg,#0000,#000 5%)}
+.gnd{position:absolute;z-index:2;inset:auto 0 0;height:90px;background:linear-gradient(#0000,var(--ground) 88%)}
+.ar{font:700 clamp(2.5rem,8vw,4rem)/1.35 Ruqaa,serif;color:var(--gold);margin-bottom:2px;width:max-content}
+header h1,header p{text-shadow:0 1px 14px rgba(10,20,45,.38)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:34px}
 nav img{display:block;width:52px;height:52px;border-radius:50%}
 nav a{color:#fff;text-decoration:none;padding:8px 0}
 nav a:hover{text-decoration:underline}
-header p{margin-top:14px;color:#e6ebf5;max-width:36em}
-.next{margin-top:28px;font-size:1.15rem;color:var(--gold)}
+header p{margin-top:10px;color:#fff;max-width:25em}header p.ar{color:#ffe5a3;margin-top:0}
+header .next{margin-top:18px;font-size:1.25rem;font-weight:600;color:#ffe5a3}
 .btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:6px;background:var(--gold);color:#1b2940;font-weight:600;text-decoration:none}
 .btn.alt{background:none;color:inherit;border:1px solid currentColor;padding:11px 20px;margin-left:10px}
 main a:not(.btn){color:var(--deep)}
@@ -32,17 +53,17 @@ section{padding:52px 0;border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:1.1rem}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-weight:400}
 td{text-align:right;font-variant-numeric:tabular-nums}
-thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:#e4eaf5}tr.on th,tr.on td{font-weight:700}
+thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:var(--hit)}tr.on th,tr.on td{font-weight:700}
 .note{color:var(--mute);font-size:.95rem;margin-top:12px}
-.wa{background:#e7f9ee;border-bottom:1px solid var(--line);padding:44px 0}
+.wa{background:var(--wa);border-bottom:1px solid var(--line);padding:44px 0}
 .wa .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .wa h2{font-size:1.4rem;margin-bottom:4px}
 .wa figure{text-align:center}
 .wa svg{display:block;width:168px;height:168px;margin:0 auto 6px;border-radius:6px}
 .wa figcaption{font-size:.9rem;color:var(--mute)}
 .wa .btn{margin-top:16px;background:#25d366;color:#0b2417}
-.biz{display:grid;grid-template-columns:1.15fr 1fr;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.biz>div{padding:26px 24px}.biz h3{font:600 1.6rem/1.2 Georgia,"Times New Roman",serif}.biz p{margin-top:10px}
+.biz{display:grid;grid-template-columns:1.15fr 1fr;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.biz>div{padding:26px 24px}.biz h3{font-size:1.75rem}.biz p{margin-top:10px}
 .grill{display:block;width:100%;height:100%;object-fit:cover;background:#241512}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .9s ease-in-out infinite alternate}
 .sm{opacity:0;animation:sm 4s linear infinite}
@@ -55,13 +76,24 @@ thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:#
 @keyframes cr{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes gl{from{opacity:.4}to{opacity:.75}}
 @media(max-width:700px){.biz{grid-template-columns:1fr}}
+.hij{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.hij div{background:var(--card);padding:18px 20px}
+.hij b{display:block;font:400 1.55rem/1.25 Marcellus,Georgia,serif}
+.hij span{color:var(--mute);font-size:.95rem}
+.app{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.app img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line)}
+.app div{flex:1 1 260px}.app .btn{margin:0;border:0;font:600 1rem Figtree,system-ui;cursor:pointer}
+[hidden]{display:none!important}
+@media(min-width:761px) and (max-width:1120px){header{min-height:800px}.bld{width:760px}.arc{left:60%;height:400px}}
+@media(max-width:760px){header{min-height:830px}.bld{width:128%;right:-14%}.arc{left:7%;right:7%;top:508px;height:130px}.orb{width:44px;height:44px;margin:-22px 0 0 -22px}.hij{grid-template-columns:1fr}header p{max-width:none}}
 footer{padding:28px 0;color:var(--mute);font-size:.95rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grill *{animation:none!important}.sm{opacity:.25}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bld img{transition:none}.grill *{animation:none!important}.sm{opacity:.25}}
 </style>
 </head>
 <body>
-<header><div class="w">
+<header id="top"><div class="stars"></div><div class="arc" aria-hidden="true"><div class="orb" id="orb"></div></div><div class="bld"><img src="building.webp" width="1150" height="562" alt="Al-Madinah Masjid building"></div><div class="gnd"></div><div class="w">
 <nav aria-label="Main"><a href="/" aria-label="Al-Madinah Masjid home"><img src="mark.png" alt=""></a><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#quran">Quran program</a><a href="#donate">Donate</a><a href="#visit">Visit</a></nav>
+<p class="ar" lang="ar" dir="rtl">مسجد المدينة</p>
 <h1>Al-Madinah Masjid</h1>
 <p>A masjid for the Norcross and north Atlanta community. All are welcome.</p>
 <p class="next" id="next" aria-live="polite"></p>
@@ -73,7 +105,7 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 <p id="date"></p>
 <table><thead><tr><th scope="col">Prayer</th><td>Adhan</td><td>Iqamah</td></tr></thead><tbody id="times"></tbody></table>
 <noscript>Prayer times need JavaScript enabled.</noscript>
-<p class="note" id="note">From the masjid timetable. Shuruq is sunrise, the end of Fajr time.</p>
+<p class="note" id="note">From the masjid timetable. Shuruq is sunrise, the end of Fajr time.</p><div class="hij" id="hij" hidden><div><b id="hd"></b><span id="hn"></span></div><div><b id="rd"></b><span id="rn"></span></div></div>
 </div></section>
 <section id="jumuah"><div class="w">
 <h2>Jumuah</h2>
@@ -117,6 +149,9 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 <p>Your donations maintain the masjid, support community programs and help people in need. Give once or monthly, including zakat and sadaqah.</p>
 <a class="btn" href="https://us.mohid.co/ga/atlanta/alm/masjid/online/donation">Donate with Mohid</a><a class="btn alt" href="https://www.paypal.com/fundraiser/charity/1829052">PayPal</a>
 </div></section>
+<section id="app"><div class="w app"><img src="icon-192.png" alt="">
+<div><h2 style="margin-bottom:4px">Keep prayer times on your phone</h2><p id="how">Add this site to your home screen. Today's times open like an app, even without signal.</p></div>
+<button class="btn" id="inst" hidden>Install</button></div></section>
 <section id="visit"><div class="w">
 <h2>Visit</h2>
 <address style="font-style:normal">6014 Goshen Springs Rd<br>Norcross, GA 30071<br><a href="tel:+17706709006">(770) 670-9006</a></address>
@@ -142,13 +177,49 @@ function row(T,y,m,d){
   if(fri){t[3]=mins(KHUTBAH);t[4]=mins(JUMUAH);}
   return {off,fri,t};
 }
+const HM=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Shaban","Ramadan","Shawwal","Dhul Qadah","Dhul Hijjah"];
+function hijri(ms){
+  const p={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{timeZone:"UTC",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date(ms)).forEach(x=>p[x.type]=x.value);
+  return {d:+p.day,m:+p.month,y:parseInt(p.year||p.relatedYear)};
+}
+function calendar(y,m,d,cur,t){
+  try{
+    const DAY=864e5, day=Date.UTC(y,m-1,d,12), night=cur>=t[7], h=hijri(day+(night?DAY:0));
+    if(!(h.y>1400&&h.y<1600&&h.m<13))return;
+    $("hd").textContent=h.d+" "+HM[h.m-1]+" "+h.y;
+    $("hn").textContent=(night?"The new Hijri day began at Maghrib. ":"")+"Calculated date; moonsighting may differ by a day.";
+    if(h.m===9){$("rd").textContent="Ramadan Mubarak";$("rn").textContent=night?"Tonight is the night of "+h.d+" Ramadan":"Day "+h.d+" of Ramadan";}
+    else{
+      let n=1;while(n<390){const k=hijri(day+n*DAY);if(k.m===9&&k.d===1)break;n++}
+      $("rd").textContent=n===1?"Ramadan starts tomorrow":"Ramadan in "+n+" days";
+      $("rn").textContent="Expected around "+new Date(day+n*DAY).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"long",month:"long",day:"numeric"})+", subject to moonsighting";
+    }
+    $("hij").hidden=false;
+  }catch(e){}
+}
+const mix=(a,b,f)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,"0")).join("");
+const MOON='<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="40" fill="#dfe8ff" opacity=".1"/><path d="M38 6a25 25 0 1 0 16 34A20 20 0 1 1 38 6z" fill="#f4efdc"/></svg>';
+function sky(cur,t){
+  const [fj,,sr,,,as,,mg,,is]=t, N=["#070d1f","#0f1b38","#1c2c52",.3,1], D=["#1c5795","#3a79b4","#a6cdea",1,0];
+  const K=[[0,N],[fj-20,N],[fj+15,["#121c40","#2f3166","#75507e",.4,.7]],[sr,["#264983","#80567c","#efa671",.75,0]],[sr+55,D],[as,D],[mg-45,["#21578f","#4a7097","#e6c084",.92,0]],[mg,["#2b2f63","#8a4768","#f08d50",.68,.1]],[mg+30,["#18224c","#4c3a68","#a45f6c",.45,.6]],[is,N],[1441,N]];
+  let i=0;while(cur>=K[i+1][0])i++;
+  const a=K[i],b=K[i+1],f=(cur-a[0])/(b[0]-a[0]),st=$("top").style;
+  [0,1,2].forEach(j=>st.setProperty("--s"+(j+1),mix(a[1][j],b[1][j],f)));
+  st.setProperty("--lit",(a[1][3]*(1-f)+b[1][3]*f).toFixed(3));st.setProperty("--stars",(a[1][4]*(1-f)+b[1][4]*f).toFixed(3));
+  document.querySelector("meta[name=theme-color]").content=mix(a[1][0],b[1][0],f);
+  const up=cur>=sr&&cur<mg, g=up?(cur-sr)/(mg-sr):((cur-mg+1440)%1440)/(1440-mg+sr), o=$("orb");
+  o.className=up?"orb sun":"orb";if(o.dataset.k!==String(up)){o.innerHTML=up?"":MOON;o.dataset.k=up}
+  o.style.left=(g*100)+"%";o.style.top=(100-Math.sin(g*Math.PI)*88)+"%";
+}
 function start(T){
   function draw(){
     const now=new Date(), [y,m,d]=now.toLocaleDateString("en-CA",{timeZone:TZ}).split("-").map(Number);
     const cur=mins(now.toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}));
     const a=row(T,y,m,d), n=new Date(Date.UTC(y,m-1,d+1)), b=row(T,n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());
     const nx=P.find(p=>p[2]>0&&a.t[p[1]]>cur), src=nx?a:b, q=nx||P[0];
-    $("next").textContent="Next: "+name(q,src)+(name(q,src)==="Jumuah"?" khutbah ":nx?" ":" tomorrow ")+fmt(src.t[q[1]])+(src.off&&!(src.fri&&q[1]===3)?"":", iqamah "+fmt(src.t[q[2]]));
+    const nb=n=>fmt(n).replace(" ","\u00a0"), wait=P.find(p=>p[2]>0&&!(a.off&&!(a.fri&&p[1]===3))&&a.t[p[1]]<=cur&&a.t[p[2]]>cur), jm=name(q,src)==="Jumuah";
+    $("next").textContent=wait?(name(wait,a)==="Jumuah"?"Jumuah":name(wait,a))+" iqamah at\u00a0"+nb(a.t[wait[2]]):"Next: "+name(q,src)+(jm?" khutbah ":nx?" ":" tomorrow ")+nb(src.t[q[1]])+(src.off&&!(src.fri&&q[1]===3)?"":", iqamah\u00a0"+nb(src.t[q[2]]));
+    const full=T[m+"-"+d]||T["2-28"];sky(cur,full.map(x=>x+a.off));calendar(y,m,d,cur,a.t);
     $("date").textContent=now.toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric",year:"numeric"});
     $("times").innerHTML=P.map(p=>`<tr class="${p===nx?"on":""}"><th scope="row">${name(p,a)}</th><td>${name(p,a)==="Jumuah"?"Khutbah ":""}${fmt(a.t[p[1]])}</td><td>${p[2]<0?"":a.off&&!(a.fri&&p[1]===3)?"Ask masjid":fmt(a.t[p[2]])}</td></tr>`).join("");
   }
@@ -157,6 +228,15 @@ function start(T){
 fetch("times.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(c=>{
   const T={};c.trim().split(/\r?\n/).slice(1).forEach(l=>{const v=l.split(",");T[v[0]+"-"+v[1]]=v.slice(2).map(mins)});start(T);
 }).catch(()=>{$("date").textContent="Prayer times could not load. Please refresh."});
+const how=$("how"), inst=$("inst"), alone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(alone)$("app").hidden=true;
+else if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))how.textContent="Tap the Share button, then Add to Home Screen. Today's times open like an app, even without signal.";
+let ask;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;inst.hidden=false});
+inst.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;inst.hidden=true};
+addEventListener("appinstalled",()=>{$("app").hidden=true});
+const net=()=>{$("note").textContent=navigator.onLine?"From the masjid timetable. Shuruq is sunrise, the end of Fajr time.":"You're offline. Showing the timetable saved on this device."};
+addEventListener("online",net);addEventListener("offline",net);net();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
 </html>
