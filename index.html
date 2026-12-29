@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Al-Madinah">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1c5795">
+<link rel="preload" href="times.csv" as="fetch" crossorigin fetchpriority="high">
 <link rel="preload" href="marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="Al-Madinah Masjid, Norcross">
 <meta property="og:image" content="https://almadinahmasjid.org/masjid.jpg">
@@ -17,7 +18,6 @@
 <style>
 @font-face{font-family:Marcellus;src:url(marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:Ruqaa;src:url(arabic.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--ink:#1b2940;--deep:#223a63;--paper:#f7f8fa;--card:#fff;--line:#d3d9e3;--mute:#55627a;--gold:#dcc276;--hit:#e4eaf5;--wa:#e7f9ee;--ground:#22262f}
 @media(prefers-color-scheme:dark){:root{--ink:#e6ebf4;--deep:#a9c1ee;--paper:#0f1626;--card:#172136;--line:#2b3750;--mute:#9dabc4;--hit:#22304d;--wa:#10291f}}
 *{box-sizing:border-box;margin:0}
@@ -37,13 +37,13 @@ header>.w{position:relative;z-index:3}
 .bld{position:absolute;z-index:1;bottom:0;right:0;width:min(57%,980px);aspect-ratio:1150/562}
 .bld img{display:block;width:100%;height:100%;filter:brightness(var(--lit)) saturate(calc(.55 + .45*var(--lit)));transition:filter 2s;-webkit-mask-image:linear-gradient(90deg,#0000,#000 5%);mask-image:linear-gradient(90deg,#0000,#000 5%)}
 .gnd{position:absolute;z-index:2;inset:auto 0 0;height:90px;background:linear-gradient(#0000,var(--ground) 88%)}
-.ar{font:700 clamp(2.5rem,8vw,4rem)/1.35 Ruqaa,serif;color:var(--gold);margin-bottom:2px;width:max-content}
+.ar{display:block;height:clamp(3.2rem,11vw,5rem);width:auto;color:#ffe5a3;margin-bottom:10px;overflow:visible;filter:drop-shadow(0 1px 7px rgba(10,20,45,.38))}
 header h1,header p{text-shadow:0 1px 14px rgba(10,20,45,.38)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-bottom:34px}
 nav img{display:block;width:52px;height:52px;border-radius:50%}
 nav a{color:#fff;text-decoration:none;padding:8px 0}
 nav a:hover{text-decoration:underline}
-header p{margin-top:10px;color:#fff;max-width:25em}header p.ar{color:#ffe5a3;margin-top:0}
+header p{margin-top:10px;color:#fff;max-width:25em}
 header .next{margin-top:18px;font-size:1.25rem;font-weight:600;color:#ffe5a3}
 .btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:6px;background:var(--gold);color:#1b2940;font-weight:600;text-decoration:none}
 .btn.alt{background:none;color:inherit;border:1px solid currentColor;padding:11px 20px;margin-left:10px}
@@ -76,6 +76,9 @@ thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:v
 @keyframes cr{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes gl{from{opacity:.4}to{opacity:.75}}
 @media(max-width:700px){.biz{grid-template-columns:1fr}}
+.qp{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center}
+.qp img{display:block;aspect-ratio:533/800;background:#1d3a26;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 34px rgba(10,20,45,.22)}
+.off *{animation-play-state:paused!important}
 .hij{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
 .hij div{background:var(--card);padding:18px 20px}
 .hij b{display:block;font:400 1.55rem/1.25 Marcellus,Georgia,serif}
@@ -85,25 +88,25 @@ thead{font-size:.9rem;color:var(--mute)}td{white-space:nowrap}tr.on{background:v
 .app div{flex:1 1 260px}.app .btn{margin:0;border:0;font:600 1rem Figtree,system-ui;cursor:pointer}
 [hidden]{display:none!important}
 @media(min-width:761px) and (max-width:1120px){header{min-height:800px}.bld{width:760px}.arc{left:60%;height:400px}}
-@media(max-width:760px){header{min-height:830px}.bld{width:128%;right:-14%}.arc{left:7%;right:7%;top:508px;height:130px}.orb{width:44px;height:44px;margin:-22px 0 0 -22px}.hij{grid-template-columns:1fr}header p{max-width:none}}
+@media(max-width:760px){.qp{grid-template-columns:1fr;gap:28px}.qp>a{max-width:340px;width:100%;margin:auto}header{min-height:830px}.bld{width:128%;right:-14%}.arc{left:7%;right:7%;top:508px;height:130px}.orb{width:44px;height:44px;margin:-22px 0 0 -22px}.hij{grid-template-columns:1fr}header p{max-width:none}}
 footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bld img{transition:none}.grill *{animation:none!important}.sm{opacity:.25}}
 </style>
 </head>
 <body>
-<header id="top"><div class="stars"></div><div class="arc" aria-hidden="true"><div class="orb" id="orb"></div></div><div class="bld"><img src="building.webp" width="1150" height="562" alt="Al-Madinah Masjid building"></div><div class="gnd"></div><div class="w">
-<nav aria-label="Main"><a href="/" aria-label="Al-Madinah Masjid home"><img src="mark.png" alt=""></a><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#quran">Quran program</a><a href="#donate">Donate</a><a href="#visit">Visit</a></nav>
-<p class="ar" lang="ar" dir="rtl">مسجد المدينة</p>
+<header id="top"><div class="stars"></div><div class="arc" aria-hidden="true"><div class="orb" id="orb"></div></div><div class="bld"><picture><source media="(max-width:760px)" srcset="building-s.webp"><img src="building.webp" width="1150" height="562" alt="Al-Madinah Masjid building"></picture></div><div class="gnd"></div><div class="w">
+<nav aria-label="Main"><a href="/" aria-label="Al-Madinah Masjid home"><img src="mark.webp" width="52" height="52" alt=""></a><a href="#prayer">Prayer times</a><a href="#jumuah">Jumuah</a><a href="#quran">Quran program</a><a href="#donate">Donate</a><a href="#visit">Visit</a></nav>
+<svg class="ar" role="img" aria-label="Masjid Al-Madinah in Arabic calligraphy" viewBox="-9 -830 3377 1015"><path fill="currentColor" d="M261 -599 318 -712Q323 -720 318 -726Q313 -731 306 -729Q261 -720 216 -712Q170 -703 123 -695Q121 -694 118 -692Q115 -691 114 -689L58 -575Q54 -568 58 -562Q63 -557 70 -558Q116 -566 162 -575Q207 -584 253 -592Q259 -595 261 -599ZM78 -130Q107 -130 130 -142Q154 -154 170 -168L181 -11Q182 -3 190 -1Q199 1 203 -6L277 -142L259 -400Q257 -471 215 -488Q206 -492 193 -492Q158 -492 120 -455V-456Q117 -453 112 -448Q108 -444 103 -437Q70 -394 40 -343Q11 -292 -5 -232Q-9 -220 -9 -204Q-9 -181 5 -164Q19 -148 40 -139Q60 -130 78 -130ZM156 -290Q156 -289 156 -288Q156 -287 156 -285Q156 -284 156 -283Q155 -282 155 -280Q150 -279 145 -278Q140 -278 135 -278Q121 -278 110 -281Q89 -288 79 -304Q76 -309 76 -312Q76 -314 79 -318Q84 -325 91 -331Q98 -337 106 -344Q116 -352 125 -352Q129 -352 131 -351Q133 -350 137 -349Q149 -345 152 -326Q156 -308 156 -290ZM491 -406 425 -469Q421 -473 416 -472Q410 -471 407 -467Q388 -442 368 -418Q349 -394 329 -369Q323 -361 330 -354L397 -291Q401 -287 406 -288Q411 -288 414 -292Q424 -304 428 -310Q433 -317 438 -323Q443 -329 453 -341Q463 -353 473 -365Q483 -377 493 -390Q498 -399 491 -406ZM394 -23H395Q399 -23 403 -27Q430 -56 449 -92Q468 -127 483 -167Q488 -181 493 -192Q498 -204 498 -220Q498 -237 485 -237Q475 -237 470 -228Q457 -200 434 -186Q424 -181 404 -175Q385 -169 358 -164Q304 -154 215 -146Q206 -144 204 -136L184 -14Q183 -8 186 -4Q190 1 196 0Q243 -5 292 -14Q341 -22 379 -35Q382 -23 394 -23ZM626 143 683 30Q688 22 683 16Q678 11 671 13Q626 22 580 30Q535 39 488 47Q486 48 483 50Q480 51 479 53L423 167Q419 174 424 180Q428 185 435 184Q481 176 526 167Q572 158 618 150Q624 147 626 143ZM670 -276Q660 -250 644 -230Q627 -209 603 -199Q591 -195 573 -192Q555 -188 530 -185Q505 -182 475 -180Q445 -177 408 -175Q398 -173 396 -165L382 -35Q381 -30 385 -26Q389 -21 394 -22Q537 -33 594 -65H593Q642 -93 669 -161Q680 -187 688 -214Q695 -240 696 -271Q696 -279 685 -282Q674 -286 670 -276ZM1068 -182Q1056 -182 1047 -173Q1030 -158 1006 -153Q973 -148 934 -143Q895 -138 860 -136Q823 -134 784 -128Q746 -122 714 -114Q707 -112 702 -108Q696 -103 696 -95Q696 -88 702 -82Q708 -77 728 -67Q747 -57 778 -43Q814 -28 849 -14Q884 0 927 0Q948 0 962 -4Q977 -9 991 -19Q1008 -31 1021 -50Q1034 -68 1048 -88Q1061 -107 1077 -119Q1096 -127 1096 -154Q1096 -165 1089 -174Q1082 -182 1068 -182ZM1074 -58Q1093 -48 1125 -48Q1155 -48 1200 -57Q1222 -62 1244 -68Q1266 -74 1288 -82Q1343 -102 1394 -130Q1446 -157 1480 -198Q1500 -224 1510 -252Q1521 -279 1528 -316Q1535 -347 1516 -358Q1497 -368 1468 -368Q1464 -368 1462 -368Q1461 -368 1457 -368Q1428 -368 1415 -364Q1401 -363 1388 -350Q1376 -338 1367 -322Q1358 -306 1352 -293Q1346 -282 1340 -268Q1333 -254 1328 -242L1322 -225Q1293 -212 1256 -204Q1219 -195 1177 -195Q1164 -195 1154 -196Q1144 -197 1134 -200Q1121 -204 1115 -219Q1109 -234 1111 -251Q1115 -284 1106 -281Q1098 -278 1083 -260Q1067 -239 1055 -213Q1043 -187 1036 -155Q1033 -142 1033 -129Q1033 -81 1074 -58ZM1473 -437Q1473 -442 1473 -446Q1473 -450 1473 -454L1453 -779Q1452 -788 1444 -790Q1436 -793 1431 -785L1357 -664L1377 -319Q1377 -310 1386 -308Q1394 -307 1399 -313L1473 -412Q1473 -417 1473 -424Q1473 -432 1473 -437ZM1565 -564 1593 -150Q1594 -141 1602 -140Q1610 -138 1614 -145L1688 -261L1660 -676Q1659 -685 1651 -686Q1643 -688 1638 -681ZM2260 -182Q2248 -182 2239 -173Q2222 -158 2198 -153Q2165 -148 2126 -143Q2087 -138 2052 -136Q2015 -134 1976 -128Q1938 -122 1906 -114Q1899 -112 1894 -108Q1888 -103 1888 -95Q1888 -88 1894 -82Q1900 -77 1920 -67Q1939 -57 1970 -43Q2006 -28 2041 -14Q2076 0 2119 0Q2140 0 2154 -4Q2169 -9 2183 -19Q2200 -31 2213 -50Q2226 -68 2240 -88Q2253 -107 2269 -119Q2288 -127 2288 -154Q2288 -165 2281 -174Q2274 -182 2260 -182ZM2625 43 2559 -20Q2555 -24 2550 -23Q2544 -22 2541 -18Q2522 7 2502 31Q2483 55 2463 80Q2457 88 2464 95L2531 158Q2535 162 2540 162Q2545 161 2548 157Q2558 145 2562 138Q2567 132 2572 126Q2577 120 2587 108Q2597 96 2607 84Q2617 72 2627 59Q2632 50 2625 43ZM2325 -48Q2369 -48 2405 -59Q2441 -70 2478 -86Q2538 -112 2586 -149Q2634 -186 2672 -241Q2713 -301 2731 -352Q2734 -366 2734 -376Q2734 -395 2720 -406Q2689 -431 2622 -435Q2595 -437 2571 -440Q2547 -443 2526 -447Q2517 -450 2513 -442L2495 -408Q2490 -398 2486 -390Q2481 -381 2476 -371Q2473 -366 2468 -354Q2462 -343 2458 -330Q2454 -318 2456 -308Q2458 -299 2470 -298Q2484 -295 2500 -294Q2515 -294 2534 -293Q2560 -292 2584 -288Q2607 -285 2626 -278Q2625 -277 2624 -277Q2623 -277 2621 -275Q2616 -271 2608 -268Q2600 -264 2590 -259Q2559 -244 2522 -229Q2486 -214 2449 -205Q2433 -201 2415 -198Q2397 -194 2377 -194Q2356 -194 2338 -200Q2325 -204 2319 -219Q2313 -234 2315 -251Q2315 -282 2308 -280Q2300 -279 2286 -260Q2270 -239 2258 -213Q2247 -187 2240 -155Q2237 -142 2237 -128Q2237 -93 2261 -70Q2285 -48 2325 -48ZM2907 -502Q2956 -502 2986 -525Q3015 -548 3029 -585Q3041 -619 3050 -656Q3060 -692 3064 -731Q3057 -771 3050 -768Q3042 -766 3036 -726Q3034 -715 3025 -698Q3016 -681 3004 -668Q2991 -654 2975 -654H2972Q2974 -664 2976 -674Q2977 -685 2976 -697Q2976 -702 2964 -702Q2951 -702 2949 -698Q2945 -662 2893 -637Q2873 -627 2864 -627Q2852 -627 2850 -644Q2848 -666 2834 -680Q2821 -694 2796 -694Q2774 -694 2753 -684Q2732 -674 2715 -665Q2666 -637 2620 -599Q2575 -561 2540 -520L2532 -511Q2522 -500 2512 -488Q2503 -476 2495 -461Q2485 -435 2476 -397Q2466 -359 2464 -327Q2464 -317 2476 -312Q2489 -306 2496 -315L2544 -392Q2555 -409 2568 -424Q2582 -438 2598 -453Q2624 -475 2656 -498Q2688 -522 2716 -538Q2726 -543 2736 -548Q2746 -552 2757 -551Q2760 -551 2761 -546Q2762 -541 2762 -536Q2754 -473 2816 -483Q2856 -489 2888 -503Q2890 -504 2890 -504Q2891 -505 2891 -505Q2891 -505 2892 -505Q2892 -505 2893 -506Q2897 -502 2907 -502ZM3194 -765 3160 -688Q3122 -677 3082 -668Q3043 -660 2999 -655Q2991 -653 2989 -645L2968 -521Q2967 -514 2971 -510Q2975 -506 2982 -507L3020 -517Q3033 -520 3046 -523Q3058 -526 3070 -529Q3126 -543 3177 -562Q3228 -582 3268 -611Q3291 -628 3311 -652Q3331 -677 3342 -697Q3354 -719 3366 -777Q3373 -807 3354 -818Q3336 -830 3307 -830Q3303 -830 3302 -830Q3300 -830 3296 -830Q3269 -830 3252 -825Q3231 -824 3217 -804Q3203 -784 3194 -765Z"/></svg>
 <h1>Al-Madinah Masjid</h1>
 <p>A masjid for the Norcross and north Atlanta community. All are welcome.</p>
-<p class="next" id="next" aria-live="polite"></p>
+<p class="next" id="next" aria-live="polite">&nbsp;</p>
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=6014+Goshen+Springs+Rd+Norcross+GA+30071">Get directions</a><a class="btn alt" href="#donate">Donate</a>
 </div></header>
 <main>
 <section id="prayer"><div class="w">
 <h2>Prayer times today</h2>
-<p id="date"></p>
-<table><thead><tr><th scope="col">Prayer</th><td>Adhan</td><td>Iqamah</td></tr></thead><tbody id="times"></tbody></table>
+<p id="date">&nbsp;</p>
+<table><thead><tr><th scope="col">Prayer</th><td>Adhan</td><td>Iqamah</td></tr></thead><tbody id="times"><tr><th scope="row">Fajr</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Shuruq</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Dhuhr</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Asr</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Maghrib</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Isha</th><td>&nbsp;</td><td></td></tr></tbody></table>
 <noscript>Prayer times need JavaScript enabled.</noscript>
 <p class="note" id="note">From the masjid timetable. Shuruq is sunrise, the end of Fajr time.</p><div class="hij" id="hij" hidden><div><b id="hd"></b><span id="hn"></span></div><div><b id="rd"></b><span id="rn"></span></div></div>
 </div></section>
@@ -117,6 +120,7 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 </tbody></table>
 </div></section>
 <section id="quran"><div class="w">
+<div class="qp"><a href="quran-flyer.webp" aria-label="Open the Quran program flyer full size"><img data-src="quran-flyer.webp" width="533" height="800" decoding="async" alt="Flyer: Al Madinah Masjid of North Atlanta Quran Program, boys only, ages 7 to 12"></a><div>
 <h2>Quran program for boys</h2>
 <p>Ages 7 to 12. Students learn to read the Quran.</p>
 <table><tbody>
@@ -125,6 +129,7 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 <tr><th scope="row">Cost</th><td>$40 per month</td></tr>
 <tr><th scope="row">Enroll</th><td><a href="tel:+16789256787">(678) 925-6787</a></td></tr>
 </tbody></table>
+</div></div>
 </div></section>
 <aside class="wa" id="whatsapp" aria-label="WhatsApp group"><div class="w"><div><h2>Get masjid announcements on WhatsApp</h2><p>Our group is brand new. Be one of the first to join.</p><a class="btn" href="https://chat.whatsapp.com/Ky9WvjLVIHH30q418q5y1P">Join the group</a></div><figure><svg role="img" aria-label="QR code to join the WhatsApp group" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#1b2940" d="M4 4.5h7m1 0h3m3 0h3m1 0h2m1 0h3m2 0h7m-33 1h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m4 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m3 0h5m2 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h1m3 0h3m1 0h1m2 0h2m-24 1h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h2m4 0h1m2 0h1m1 0h2m-33 1h1m3 0h1m2 0h4m2 0h2m2 0h4m2 0h2m1 0h2m1 0h3m-31 1h6m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h2m-33 1h1m4 0h1m3 0h1m6 0h2m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m-32 1h9m1 0h2m2 0h1m1 0h1m3 0h1m4 0h1m2 0h2m1 0h2m-31 1h2m5 0h2m2 0h2m2 0h1m2 0h3m1 0h2m5 0h1m-32 1h1m3 0h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h2m1 0h1m3 0h2m2 0h1m-28 1h1m7 0h3m1 0h1m5 0h1m2 0h4m1 0h2m-29 1h1m3 0h2m2 0h4m2 0h1m1 0h1m2 0h2m1 0h3m1 0h2m-29 1h1m2 0h2m1 0h1m5 0h3m4 0h1m1 0h5m1 0h2m1 0h1m-32 1h1m1 0h2m1 0h5m4 0h3m1 0h1m1 0h2m5 0h2m1 0h2m-31 1h3m1 0h1m2 0h5m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m-25 1h1m1 0h2m3 0h1m3 0h2m2 0h1m4 0h2m1 0h1m1 0h4m-33 1h2m1 0h2m4 0h1m1 0h2m2 0h3m2 0h8m4 0h1m-31 1h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h3m2 0h2m1 0h1m4 0h2m-32 1h1m1 0h1m5 0h1m1 0h5m2 0h1m1 0h1m5 0h1m2 0h1m1 0h1m-32 1h1m3 0h5m2 0h3m3 0h1m1 0h1m2 0h1m1 0h5m1 0h1m-23 1h1m2 0h3m2 0h1m2 0h1m2 0h3m3 0h2m-30 1h7m1 0h1m1 0h3m4 0h4m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m2 0h5m1 0h1m2 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h5m4 0h2m3 0h2m2 0h1m-31 1h1m5 0h1m3 0h1m1 0h2m3 0h2m1 0h1m3 0h5m3 0h1m-33 1h7m1 0h1m2 0h4m1 0h2m1 0h3m3 0h1m2 0h1"/></svg><figcaption>Or scan with a phone camera</figcaption></figure></div></aside>
 <section id="business"><div class="w">
@@ -149,7 +154,7 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 <p>Your donations maintain the masjid, support community programs and help people in need. Give once or monthly, including zakat and sadaqah.</p>
 <a class="btn" href="https://us.mohid.co/ga/atlanta/alm/masjid/online/donation">Donate with Mohid</a><a class="btn alt" href="https://www.paypal.com/fundraiser/charity/1829052">PayPal</a>
 </div></section>
-<section id="app"><div class="w app"><img src="icon-192.png" alt="">
+<section id="app"><div class="w app"><img src="icon-192.png" width="64" height="64" loading="lazy" alt="">
 <div><h2 style="margin-bottom:4px">Keep prayer times on your phone</h2><p id="how">Add this site to your home screen. Today's times open like an app, even without signal.</p></div>
 <button class="btn" id="inst" hidden>Install</button></div></section>
 <section id="visit"><div class="w">
@@ -236,7 +241,12 @@ inst.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null
 addEventListener("appinstalled",()=>{$("app").hidden=true});
 const net=()=>{$("note").textContent=navigator.onLine?"From the masjid timetable. Shuruq is sunrise, the end of Fajr time.":"You're offline. Showing the timetable saved on this device."};
 addEventListener("online",net);addEventListener("offline",net);net();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+// Fetch the flyer only when someone scrolls near it.
+const fl=document.querySelector("[data-src]"), near=new IntersectionObserver(e=>{if(e[0].isIntersecting){fl.src=fl.dataset.src;near.disconnect()}},{rootMargin:"500px"});near.observe(fl);
+// Pause the grill animation while it is off screen.
+const g=document.querySelector(".grill");g.classList.add("off");
+new IntersectionObserver(e=>g.classList.toggle("off",!e[0].isIntersecting)).observe(g);
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
 </script>
 </body>
 </html>
