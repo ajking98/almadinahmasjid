@@ -9,7 +9,16 @@
     "announcements": "13:55",
     "iqamah": "14:10"
   },
-  "overrides": [],
+  "overrides": [
+    {
+      "label": "Isha iqamah — until further notice",
+      "start": "2026-12-30",
+      "end": "9999-12-31",
+      "times": {
+        "isha_iqamah": "19:15"
+      }
+    }
+  ],
   "sections": [
     {
       "id": "quran",
