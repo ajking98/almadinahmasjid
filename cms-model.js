@@ -44,7 +44,16 @@
     }
     return { times: result, confirmed };
   }
-  const api = { columns, clock, date, minutes, safeUrl, validate, applyRules };
+  function schedule(base, data, year, month, day) {
+    const sheet = month * 100 + day >= 308 && month * 100 + day < 1101;
+    const summer = new Date(Date.UTC(year, month - 1, day, 17)).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: false, hour: '2-digit' }).startsWith('13');
+    const off = (Number(summer) - Number(sheet)) * 60;
+    const result = applyRules(base.map(value => value + off), data, year, month, day);
+    const fri = new Date(Date.UTC(year, month - 1, day)).getUTCDay() === 5;
+    if (fri) { result.times[3] = minutes(data.friday.khutbah); result.times[4] = minutes(data.friday.iqamah); }
+    return { t: result.times, off, fri, confirmed: result.confirmed };
+  }
+  const api = { columns, clock, date, minutes, safeUrl, validate, applyRules, schedule };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MasjidCMS = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -37,21 +37,21 @@
       </nav>
 
       <section id="panel-times" class="card panel">
-        <div class="section-title"><div><h2>Prayer times</h2><p>The yearly timetable stays in place. Add a change for one day or a date range.</p></div><button id="add-rule" type="button">+ Add a time change</button></div>
-        <div class="notice">All times use the masjid’s local time in Norcross, Georgia. Friday Dhuhr is managed in <strong>Friday prayers</strong>. If changes overlap, the last change in the list wins for each time you fill in. Changes expire after their end date.</div>
+        <div class="section-title"><div><h2>Prayer times</h2><p>See what’s scheduled, then change only the times you need.</p></div><button id="add-rule" type="button">Edit times for this date</button></div>
+        <div class="schedule-current"><div class="schedule-heading"><div><h3>Current schedule</h3><p>Norcross local time · includes saved and unpublished changes</p></div><div><label for="lookup-date">Date</label><input type="date" id="lookup-date"></div></div><div id="lookup-result"></div></div>
         <div id="rules"></div>
-        <details class="baseline"><summary>Look up the original yearly timetable</summary><label for="lookup-date">Choose a day</label><input type="date" id="lookup-date"><div id="lookup-result"></div></details>
+        <details class="time-help"><summary>How date changes work</summary><p>Only edited times apply to the full date range. Other times keep following the yearly timetable. Later changes take priority when dates overlap. Friday prayers are managed separately.</p></details>
       </section>
 
       <section id="panel-friday" class="card panel" hidden><h2>Friday prayers</h2><p>These times apply every Friday, until you change them again.</p><div id="friday-fields" class="field-grid"></div></section>
 
       <section id="panel-content" class="panel" hidden>
-        <div class="card"><h2>Welcome message</h2><p>The first words visitors see.</p><div id="general-fields"></div></div>
-        <div class="section-title"><div><h2>Page sections</h2><p>Edit a section or add a new announcement, event, or program.</p></div><button id="add-section">+ Add a section</button></div>
+        <details class="card general-settings"><summary><strong>Website title &amp; welcome</strong><span>Edit the heading, welcome message, and footer</span></summary><div id="general-fields"></div></details>
+        <div class="section-title"><div><h2>Page sections</h2><p>Choose a section to edit. Use the switch to show or hide it.</p></div><button id="add-section">+ Add a section</button></div>
         <div id="sections"></div>
       </section>
 
-      <div class="toolbar"><div><strong id="change-state">No unpublished changes</strong><small id="save-detail">Changes stay in this tab until you publish. Keep a backup before closing.</small></div><div class="actions"><button id="backup" class="text-button">Download backup</button><button id="discard" class="secondary">Discard changes</button><button id="preview" class="secondary">Preview website ↗</button><button id="publish" disabled>Publish changes</button></div></div>
+      <div class="toolbar"><div><strong id="change-state">No unpublished changes</strong><small id="save-detail">Changes stay in this tab until you publish. Keep a backup before closing.</small></div><div class="actions"><details class="more-actions"><summary>More</summary><div><button id="backup" class="text-button">Download backup</button><button id="discard" class="text-button">Discard changes</button></div></details><button id="preview" class="secondary">Preview website ↗</button><button id="publish" disabled>Publish changes</button></div></div>
     </div>
     <p id="status" role="status" aria-live="polite"></p>
   </main>

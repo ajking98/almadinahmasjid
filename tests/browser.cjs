@@ -25,11 +25,15 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await page.locator('#setup-message').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#login').isDisabled(), true);
     await page.getByRole('button', { name: 'Explore the editor', exact: true }).click();
-    await page.getByRole('button', { name: '+ Add a time change' }).click();
+    await page.getByRole('button', { name: 'Edit times for this date' }).click();
     const rule = page.locator('.rule').first();
-    await rule.getByLabel('Start date').fill('2020-01-01');
-    await rule.getByLabel('End date').fill('2090-12-31');
-    await rule.locator('.prayer-group').filter({ has: page.getByRole('heading', { name: 'Fajr', exact: true }) }).getByLabel('Iqamah', { exact: true }).fill('06:45');
+    await rule.getByLabel('From', { exact: true }).fill('2020-01-01');
+    await rule.getByLabel('Through', { exact: true }).fill('2090-12-31');
+    assert.match(await rule.getByLabel('Fajr Adhan', { exact: true }).inputValue(), /^\d{2}:\d{2}$/);
+    assert.equal(await page.locator('#change-state').textContent(), 'No unpublished changes');
+    await rule.getByLabel('Fajr Iqamah', { exact: true }).fill('06:45');
+    const edited = await page.evaluate(() => content.overrides[0].times);
+    assert.deepEqual(edited, { fajr_iqamah: '06:45' });
     await page.getByRole('button', { name: 'Friday prayers', exact: true }).click();
     await page.getByLabel('English khutbah starts').fill('12:45');
     await page.getByLabel('Announcements start').fill('13:15');
@@ -39,8 +43,9 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     const section = page.locator('#sections > article').last();
     await section.getByLabel('Section heading', { exact: true }).fill('Community dinner');
     await section.getByLabel('Text', { exact: true }).fill('Everyone is welcome.\n\n<img src=x onerror=alert(1)>');
+    await section.locator('summary').filter({ hasText: 'Menu & section options' }).click();
     await section.getByLabel('Menu label (optional)').fill('Dinner');
-    await page.locator('#sections > article').first().getByLabel('Show on website').uncheck();
+    await page.locator('#sections > article').first().getByRole('checkbox', { name: 'Show Quran program for boys on website' }).uncheck();
     const popupPromise = context.waitForEvent('page');
     await page.getByRole('button', { name: 'Preview website ↗', exact: true }).click();
     const preview = await popupPromise;
@@ -60,6 +65,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     assert.deepEqual(dst, { off: -60, iqamah: 405, confirmed: false });
     await preview.close();
     page.on('dialog', dialog => dialog.accept());
+    await page.locator('.more-actions > summary').click();
     await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
     assert.equal(await page.locator('#change-state').textContent(), 'No unpublished changes');
 
@@ -84,6 +90,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await page.getByRole('button', { name: 'Unlock website manager', exact: true }).click();
     await page.locator('#login-panel').waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: 'Page content', exact: true }).click();
+    await page.locator('.general-settings > summary').click();
     await page.getByLabel('Welcome message', { exact: true }).fill('A warm welcome to our community.');
     await page.getByRole('button', { name: 'Publish changes', exact: true }).click();
     await page.getByRole('button', { name: 'Yes, publish changes', exact: true }).click();
@@ -109,9 +116,26 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.screenshot({ path: path.join(__dirname, '../test-results/admin-login-mobile.png'), fullPage: true });
     await mobile.getByRole('button', { name: 'Explore the editor', exact: true }).click();
-    await mobile.getByRole('button', { name: '+ Add a time change' }).click();
+    await mobile.getByRole('button', { name: 'Edit times for this date' }).click();
+    assert.match(await mobile.getByLabel('Fajr Iqamah', { exact: true }).inputValue(), /^\d{2}:\d{2}$/);
+    await mobile.getByLabel('Fajr Iqamah', { exact: true }).fill('06:59');
+    assert.equal(await mobile.locator('.time-editor .is-edited').count(), 1);
+    await mobile.getByRole('button', { name: 'Undo Fajr Iqamah', exact: true }).click();
+    assert.equal(await mobile.locator('.time-editor .is-edited').count(), 0);
+    await mobile.getByLabel('From', { exact: true }).fill('2026-03-13');
+    assert.equal(await mobile.getByLabel('Dhuhr Adhan', { exact: true }).isDisabled(), true);
+    assert.equal(await mobile.getByLabel('Dhuhr Adhan', { exact: true }).inputValue(), initial.friday.khutbah);
     assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.screenshot({ path: path.join(__dirname, '../test-results/admin-times-mobile.png'), fullPage: true });
+    await mobile.getByRole('button', { name: 'Page content', exact: true }).click();
+    assert.equal(await mobile.locator('.content-editor').count(), 0);
+    await mobile.getByRole('button', { name: 'Edit Quran program for boys', exact: true }).click();
+    assert.equal(await mobile.locator('.content-editor').count(), 1);
+    await mobile.getByRole('button', { name: 'Edit Donate', exact: true }).click();
+    assert.equal(await mobile.locator('.content-editor').count(), 1);
+    assert.equal(await mobile.getByLabel('Section heading', { exact: true }).inputValue(), 'Donate');
+    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await mobile.screenshot({ path: path.join(__dirname, '../test-results/admin-content-mobile.png'), fullPage: true });
     assert.deepEqual(errors, []);
     console.log('Browser checks passed: static site, previews, prayer overrides, Friday times, safe text, sign-in, publishing, conflicts, expiry, mobile layout.');
   } finally { await browser.close(); }

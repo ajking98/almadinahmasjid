@@ -206,15 +206,7 @@ const fmt=n=>(Math.floor(n/60)%12||12)+":"+String(n%60).padStart(2,"0")+(n<720?"
 // other dates, shift adhan by an hour and leave iqamah for the masjid to confirm.
 function row(T,y,m,d){
   let r=T[m+"-"+d]||T["2-28"];
-  const sheet=(m*100+d>=308&&m*100+d<1101)?1:0;
-  const real=new Date(Date.UTC(y,m-1,d,17)).toLocaleTimeString("en-US",{timeZone:TZ,hour12:false,hour:"2-digit"}).startsWith("13")?1:0;
-  const off=(real-sheet)*60;
-  let t=r.map(x=>x+off);
-  const applied=window.siteData?MasjidCMS.applyRules(t,window.siteData,y,m,d):{times:t,confirmed:new Set()};
-  t=applied.times;
-  const fri=new Date(Date.UTC(y,m-1,d)).getUTCDay()===5;
-  if(fri){t[3]=mins(KHUTBAH);t[4]=mins(JUMUAH);}
-  return {off,fri,t,confirmed:applied.confirmed};
+  return MasjidCMS.schedule(r,window.siteData||{friday:{khutbah:KHUTBAH,iqamah:JUMUAH},overrides:[]},y,m,d);
 }
 const HM=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Shaban","Ramadan","Shawwal","Dhul Qadah","Dhul Hijjah"];
 function hijri(ms){

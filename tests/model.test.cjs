@@ -39,3 +39,17 @@ test('links accept ordinary URLs and reject script and protocol-relative URLs', 
   for (const url of ['https://example.com', 'tel:+17706709006', 'mailto:office@example.com', 'quran-flyer.webp']) assert.equal(model.safeUrl(url), true, url);
   assert.equal(model.safeUrl('tel:123', true), false);
 });
+test('the shared current schedule includes DST corrections, overrides, and Friday priority', () => {
+  const data = copy(), base = Array(11).fill(400);
+  data.overrides = [{ start: '2027-03-01', end: '2027-03-31', times: { fajr_iqamah: '06:45', dhuhr: '12:00', dhuhr_iqamah: '12:30' } }];
+  const weekday = model.schedule(base, data, 2027, 3, 9);
+  assert.equal(weekday.off, -60);
+  assert.equal(weekday.t[0], 340);
+  assert.equal(weekday.t[1], 405);
+  assert.equal(weekday.confirmed.has(1), true);
+  const friday = model.schedule(base, data, 2027, 3, 12);
+  assert.equal(friday.fri, true);
+  assert.equal(friday.t[3], model.minutes(data.friday.khutbah));
+  assert.equal(friday.t[4], model.minutes(data.friday.iqamah));
+  assert.equal(model.schedule(base, data, 2027, 4, 1).t[1], 400);
+});
