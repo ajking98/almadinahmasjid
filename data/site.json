@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "title": "Al-Madinah Masjid",
+  "intro": "A masjid for the Norcross and north Atlanta community. All are welcome.",
+  "footer": "Al-Madinah Masjid, Norcross, Georgia",
+  "friday": {
+    "description": "Every Friday. Schedule from November.",
+    "khutbah": "13:30",
+    "announcements": "13:55",
+    "iqamah": "14:10"
+  },
+  "overrides": [],
+  "sections": [
+    {
+      "id": "quran",
+      "nav": "Quran program",
+      "heading": "Quran program for boys",
+      "body": "Ages 7 to 12. Students learn to read the Quran.",
+      "image": "quran-flyer.webp",
+      "imageAlt": "Al Madinah Masjid Quran Program for boys ages 7 to 12",
+      "rows": [
+        {
+          "label": "Day",
+          "value": "Saturdays"
+        },
+        {
+          "label": "Time",
+          "value": "11:30 AM to 2:00 PM"
+        },
+        {
+          "label": "Cost",
+          "value": "$40 per month"
+        }
+      ],
+      "links": [
+        {
+          "label": "Enroll: (678) 925-6787",
+          "url": "tel:+16789256787"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "whatsapp",
+      "nav": "",
+      "heading": "Get masjid announcements on WhatsApp",
+      "body": "Our group is brand new. Be one of the first to join.",
+      "image": "",
+      "imageAlt": "",
+      "rows": [],
+      "links": [
+        {
+          "label": "Join the group",
+          "url": "https://chat.whatsapp.com/Ky9WvjLVIHH30q418q5y1P"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "business",
+      "nav": "",
+      "heading": "Support local business owners",
+      "body": "Our neighbors keep this community going. Eat, shop and hire close to home.\n\nKabab King\nPakistani restaurant close to the masjid, known for kababs, biryani and nihari.\n\n5775 Jimmy Carter Blvd, Suites 140 and 190\nNorcross, GA 30071\n(770) 613-9655",
+      "image": "",
+      "imageAlt": "",
+      "rows": [],
+      "links": [
+        {
+          "label": "Get directions",
+          "url": "https://maps.app.goo.gl/2CDsM3X1B4eXoqRf9"
+        },
+        {
+          "label": "Call",
+          "url": "tel:+17706139655"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "donate",
+      "nav": "Donate",
+      "heading": "Donate",
+      "body": "Your donations maintain the masjid, support community programs and help people in need. Give once or monthly, including zakat and sadaqah.",
+      "image": "",
+      "imageAlt": "",
+      "rows": [],
+      "links": [
+        {
+          "label": "Donate with Mohid",
+          "url": "https://us.mohid.co/ga/atlanta/alm/masjid/online/donation"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://www.paypal.com/fundraiser/charity/1829052"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "id": "visit",
+      "nav": "Visit",
+      "heading": "Visit",
+      "body": "6014 Goshen Springs Rd\nNorcross, GA 30071\n(770) 670-9006",
+      "image": "",
+      "imageAlt": "",
+      "rows": [],
+      "links": [
+        {
+          "label": "Call the masjid",
+          "url": "tel:+17706709006"
+        }
+      ],
+      "visible": true
+    }
+  ]
+}

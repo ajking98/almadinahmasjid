@@ -1,0 +1,13 @@
+{
+  "name": "almadinah-admin-service",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir .build",
+    "set-code": "node set-code.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.54.0"
+  }
+}

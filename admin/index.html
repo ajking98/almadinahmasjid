@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' https: data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Manage your masjid website</title>
+  <link rel="icon" href="../mark.png">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../cms-model.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="../"><img src="../mark.png" alt="" width="40" height="40"><span>Al-Madinah Masjid<small>Website manager</small></span></a><a href="../" target="_blank" rel="noopener">View website ↗</a></header>
+  <main>
+    <section id="login-panel" class="card login">
+      <p class="eyebrow">A little care, a stronger community</p>
+      <h1>Keep your community up to date.</h1>
+      <p>Update prayer times, share announcements, and manage your website. No technical experience needed.</p>
+      <form id="login-form">
+        <label for="access-code">Admin access code</label>
+        <div class="code-row"><input id="access-code" type="password" autocomplete="current-password" required maxlength="256"><button id="show-code" type="button" class="secondary" aria-pressed="false">Show code</button></div>
+        <button id="login" type="submit">Unlock website manager</button>
+      </form>
+      <p id="setup-message" class="notice" hidden>Sign-in hasn’t been connected yet. You can explore the editor and preview changes below. Publishing will be available after the one-time setup in <a href="../ADMIN-SETUP.md">the setup guide</a>.</p>
+      <button id="explore" class="text-button" type="button">Explore the editor</button>
+      <p class="small">Only share the access code with people who should manage this website.</p>
+    </section>
+
+    <div id="editor" hidden>
+      <div class="page-title"><div><p class="eyebrow">Website manager</p><h1>Welcome. What needs updating?</h1><p>Make your changes, preview the page, then publish when you’re ready.</p></div><button id="logout" class="secondary" hidden>Lock editor</button></div>
+      <div id="mode" class="notice"></div>
+      <nav class="tabs" aria-label="Editor sections">
+        <button data-tab="times" aria-current="page">Prayer times</button><button data-tab="friday">Friday prayers</button><button data-tab="content">Page content</button>
+      </nav>
+
+      <section id="panel-times" class="card panel">
+        <div class="section-title"><div><h2>Prayer times</h2><p>The yearly timetable stays in place. Add a change for one day or a date range.</p></div><button id="add-rule" type="button">+ Add a time change</button></div>
+        <div class="notice">All times use the masjid’s local time in Norcross, Georgia. Friday Dhuhr is managed in <strong>Friday prayers</strong>. If changes overlap, the last change in the list wins for each time you fill in. Changes expire after their end date.</div>
+        <div id="rules"></div>
+        <details class="baseline"><summary>Look up the original yearly timetable</summary><label for="lookup-date">Choose a day</label><input type="date" id="lookup-date"><div id="lookup-result"></div></details>
+      </section>
+
+      <section id="panel-friday" class="card panel" hidden><h2>Friday prayers</h2><p>These times apply every Friday, until you change them again.</p><div id="friday-fields" class="field-grid"></div></section>
+
+      <section id="panel-content" class="panel" hidden>
+        <div class="card"><h2>Welcome message</h2><p>The first words visitors see.</p><div id="general-fields"></div></div>
+        <div class="section-title"><div><h2>Page sections</h2><p>Edit a section or add a new announcement, event, or program.</p></div><button id="add-section">+ Add a section</button></div>
+        <div id="sections"></div>
+      </section>
+
+      <div class="toolbar"><div><strong id="change-state">No unpublished changes</strong><small id="save-detail">Changes stay in this tab until you publish. Keep a backup before closing.</small></div><div class="actions"><button id="backup" class="text-button">Download backup</button><button id="discard" class="secondary">Discard changes</button><button id="preview" class="secondary">Preview website ↗</button><button id="publish" disabled>Publish changes</button></div></div>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="review"><form method="dialog"><h2>Ready to publish?</h2><p>Your updates will be saved to the website repository. Visitors will see them after GitHub finishes deploying the site, usually within a few minutes.</p><ul id="review-list"></ul><p>Use Preview website first to check your changes. Keep this tab open until publishing finishes.</p><div class="actions"><button value="cancel" class="secondary">Keep editing</button><button id="confirm-publish" type="button">Yes, publish changes</button></div></form></dialog>
+  <footer>Simple updates. A connected community.</footer>
+</body>
+</html>
