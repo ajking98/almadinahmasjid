@@ -98,8 +98,9 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grill *{animation:none!important}.sm{opacity:.25}}
 
 .pledge-feature{background:#faf7f1;color:#20231f;border-top:8px solid #d87754;border-bottom:1px solid #e3dcd0;padding:56px 0}
-.pledge-feature .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;max-width:1100px}
-.pledge-feature .announcements-heading{grid-column:1/-1;display:flex;align-items:center;gap:14px;font:700 1.4rem/1.2 Figtree,system-ui,sans-serif;color:#216f70;margin:0;padding-bottom:24px;border-bottom:1px solid #e3dcd0;text-wrap:wrap}
+.pledge-feature .w{max-width:1100px}
+.announcement-slide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;max-width:1100px}
+.pledge-feature .announcements-heading{grid-column:1/-1;display:flex;align-items:center;gap:14px;font:700 1.4rem/1.2 Figtree,system-ui,sans-serif;color:#216f70;margin:0 0 32px;padding-bottom:24px;border-bottom:1px solid #e3dcd0;text-wrap:wrap}
 .announcements-heading svg{width:52px;height:52px;flex:none;padding:12px;border-radius:50%;background:#f3ddcf;stroke:#b94d2e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .pledge-feature .pledge-brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#216f70;font-size:.85rem;margin:0 0 18px}
 .pledge-feature h3{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4.5vw,3.8rem);color:#216f70;line-height:1.07;margin-bottom:20px;text-wrap:balance}
@@ -109,7 +110,13 @@ footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 .pledge-feature .pledge-invite{margin:0 0 18px;font-size:1.35rem;font-weight:700;line-height:1.35;color:#216f70}
 .pledge-feature table{font-size:1rem}.pledge-feature th,.pledge-feature td{padding:14px 0;border-color:#e6e1d9;white-space:normal;vertical-align:top}.pledge-feature th{color:#5a605b;padding-right:12px}.pledge-feature td{font-weight:700}
 .pledge-feature .btn{display:block;text-align:center;background:#b94d2e;color:#fff;border:0;border-radius:8px;margin-top:24px;padding:15px 18px;font-size:1.1rem}.pledge-feature .btn:hover{background:#983d23}.pledge-feature a:focus-visible{outline:3px solid #216f70;outline-offset:4px}
-@media(max-width:760px){.pledge-feature{padding:36px 0}.pledge-feature .w{grid-template-columns:1fr;gap:24px}.pledge-details{padding:22px}.pledge-feature h3{font-size:2.6rem}}
+@media(max-width:760px){.pledge-feature{padding:36px 0}.announcement-slide{grid-template-columns:1fr;gap:24px}.pledge-details{padding:22px}.pledge-feature h3{font-size:2.6rem}}
+
+.announcement-slide[hidden]{display:none}.announcement-slide.announcement-no-details{grid-template-columns:1fr}.announcement-slide img{display:block;max-width:100%;height:auto;margin-top:20px;border-radius:12px}
+.announcement-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid #e3dcd0}
+.announcement-controls button{display:grid;place-items:center;width:44px;height:44px;background:#fff;border:1px solid #216f70;border-radius:50%;color:#216f70;font:700 1.3rem/1 system-ui;cursor:pointer}.announcement-controls button:hover{background:#f3ddcf}.announcement-controls button:focus-visible{outline:3px solid #b94d2e;outline-offset:4px}
+.announcement-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:60%}.announcement-dots button{border:0;background:transparent;position:relative;width:36px;height:44px}.announcement-dots button::after{content:'';width:10px;height:10px;border-radius:50%;background:#c4ceca}.announcement-dots button[aria-pressed=true]::after{background:#216f70;width:24px;border-radius:8px}.announcement-status{flex-basis:100%;text-align:center;color:#5a605b;font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.announcement-slide:not([hidden]){animation:announcement-in .25s ease-out}@keyframes announcement-in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 <script>
 // Runs before the first paint, so the sky is right from the start.
@@ -205,11 +212,11 @@ const SKY=[[374,462,922,1063,1144],[375,462,930,1072,1152],[374,459,938,1081,116
 <address style="font-style:normal">6014 Goshen Springs Rd<br>Norcross, GA 30071<br><a href="tel:+17706709006">(770) 670-9006</a></address>
 </div></section>
 </main>
-<footer><div class="w">Al-Madinah Masjid, Norcross, Georgia <a href="admin/">Admin</a></div></footer>
+<footer><div class="w">Al-Madinah Masjid, Norcross, Georgia </div></footer>
 <script src="cms-model.js"></script>
 <script src="site-content.js"></script>
 <script>
-// Base timetable: times.csv. Admin changes: data/site.json.
+// Base timetable: times.csv. Content updates: data/site.json.
 const $=id=>document.getElementById(id);
 const P=[["Fajr",0,1],["Shuruq",2,-1],["Dhuhr",3,4],["Asr",5,6],["Maghrib",7,8],["Isha",9,10]];
 let KHUTBAH="13:30", JUMUAH="14:10"; // Friday English khutbah and iqamah

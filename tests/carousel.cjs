@@ -1,0 +1,73 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const initial = require('../data/site.json');
+const origin = process.env.TEST_URL || 'http://127.0.0.1:3005';
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' });
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(origin);
+    await page.waitForSelector('#announcements');
+    assert.equal(await page.locator('main > section').first().getAttribute('id'), 'announcements');
+    assert.equal(await page.locator('.announcement-controls').count(), 0);
+    assert.equal(await page.locator('.announcement-slide:not([hidden])').count(), 1);
+    assert.equal(await page.locator('footer a').count(), 0);
+    for (const file of ['index.html', 'site-content.js', 'sw.js']) assert(!/admin/i.test(fs.readFileSync(require('node:path').join(__dirname, '..', file), 'utf8')));
+    const multiple = JSON.parse(JSON.stringify(initial));
+    multiple.sections.push({ id: 'community-dinner', heading: 'Community dinner', body: 'Join your neighbors.', nav: 'Community dinner', visible: true, announcement: true, image: '', imageAlt: '', rows: [{label:'Day',value:'Saturday'}], links: [{label:'Dinner details',url:'https://example.com/dinner'}] });
+    multiple.sections.push({ ...multiple.sections.at(-1), id: 'hidden-announcement', visible: false });
+    await page.evaluate(data => window.renderSiteContent(data), multiple);
+    assert.equal(await page.locator('.announcement-slide').count(), 2);
+    assert.equal(await page.locator('.announcement-status').textContent(), 'Announcement 1 of 2');
+    await page.getByRole('button', { name: 'Next announcement', exact: true }).click();
+    assert(await page.locator('#community-dinner').isVisible());
+    assert(!(await page.locator('#qee-pledge-drive').isVisible()));
+    assert.equal(await page.locator('#qee-pledge-drive a').evaluate(a => a.closest('[hidden]') !== null), true);
+    await page.getByRole('button', { name: 'Next announcement', exact: true }).press('ArrowRight');
+    assert(await page.locator('#qee-pledge-drive').isVisible());
+    await page.getByRole('button', { name: /^Show announcement 2:/ }).click();
+    assert.equal(await page.locator('.announcement-dots button[aria-pressed=true]').count(), 1);
+    await page.getByRole('button', { name: 'Previous announcement', exact: true }).click();
+    assert(await page.locator('#qee-pledge-drive').isVisible());
+    await page.locator('nav a[href="#community-dinner"]').click();
+    assert(await page.locator('#community-dinner').isVisible());
+    await page.evaluate(() => { location.hash = '#qee-pledge-drive'; });
+    await page.waitForFunction(() => !document.getElementById('qee-pledge-drive').hidden);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    }
+    await page.locator('.announcement-slides').evaluate(el => {
+      const start = new Event('touchstart', { bubbles: true });
+      start.touches = [{ clientX: 280, clientY: 200 }]; el.dispatchEvent(start);
+      const end = new Event('touchend', { bubbles: true });
+      end.changedTouches = [{ clientX: 100, clientY: 205 }]; el.dispatchEvent(end);
+    });
+    assert(await page.locator('#community-dinner').isVisible());
+    await page.getByRole('link', { name: 'Dinner details', exact: true }).focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H3');
+    await page.locator('#announcements').screenshot({ path: '/workspace/scratch/carousel-mobile.png' });
+    await page.evaluate(data => window.renderSiteContent(data), initial);
+    assert.equal(await page.locator('.announcement-controls').count(), 0);
+    const none = JSON.parse(JSON.stringify(initial)); none.sections[0].visible = false;
+    await page.evaluate(data => window.renderSiteContent(data), none);
+    assert.equal(await page.locator('#announcements').count(), 0);
+    await page.goto(origin + '/admin/');
+    await page.getByRole('button', { name: 'Explore the editor', exact: true }).click();
+    await page.getByRole('button', { name: 'Page content', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit QEE pledge drive after Jumuah prayer', exact: true }).click();
+    const placement = page.getByLabel('Show in Announcements carousel', { exact: true });
+    assert(await placement.isChecked());
+    await placement.uncheck();
+    const previewPromise = page.waitForEvent('popup');
+    await page.getByRole('button', { name: 'Preview website ↗', exact: true }).click();
+    const preview = await previewPromise;
+    await preview.waitForFunction(() => window.siteData?.sections[0].announcement === false);
+    assert.equal(await preview.locator('#announcements').count(), 0);
+    assert.equal(errors.length, 0, errors.join('\n'));
+    console.log('Carousel checks passed: single/multiple/empty, navigation, keyboard, swipe, focus, deep links, mobile widths, editor placement, preview, and public source.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exit(1); });

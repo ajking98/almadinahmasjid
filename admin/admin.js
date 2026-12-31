@@ -187,6 +187,12 @@ function renderSections() {
     if (openSection === section.id) {
       const editor = document.createElement('div'); editor.className = 'content-editor'; editor.id = 'edit-' + section.id;
       const tip = document.createElement('p'); tip.className = 'editing-tip'; tip.textContent = 'Edit your text below. Use Preview website to see how it looks.'; editor.append(tip);
+      const placement = document.createElement('label'); placement.className = 'toggle';
+      const featured = document.createElement('input'); featured.type = 'checkbox';
+      featured.checked = section.announcement === true || (section.announcement === undefined && section.id === 'qee-pledge-drive');
+      featured.addEventListener('change', () => { section.announcement = featured.checked; updateState(); });
+      placement.append(featured, document.createTextNode('Show in Announcements carousel'));
+      editor.append(placement);
       editor.append(field('Section heading', section.heading, value => { section.heading = value; title.textContent = value || 'Untitled section'; }, { required: true }));
       editor.append(field('Text', section.body, value => { section.body = value; excerpt.textContent = value || 'Add text, a photo, or a button.'; }, { textarea: true, hint: 'Start a new paragraph with a blank line.' }));
       function options(title) {
@@ -282,7 +288,7 @@ $('backup').addEventListener('click', () => {
 });
 $('preview').addEventListener('click', () => {
   if (!valid()) return;
-  previewWindow = window.open('../?admin-preview=1', 'masjid-preview');
+  previewWindow = window.open('../?content-preview=1', 'masjid-preview');
   if (!previewWindow) notify('Allow pop-ups for this website to open the preview.', true);
 });
 window.addEventListener('message', event => {
