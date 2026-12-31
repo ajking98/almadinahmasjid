@@ -25,6 +25,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await page.locator('#setup-message').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#login').isDisabled(), true);
     await page.getByRole('button', { name: 'Explore the editor', exact: true }).click();
+    assert.match(await page.locator('#publish-help').textContent(), /Publishing has not been activated/);
     await page.getByRole('button', { name: 'Edit times for this date' }).click();
     const rule = page.locator('.rule').last();
     await rule.getByLabel('From', { exact: true }).fill('2020-01-01');
@@ -32,6 +33,8 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     assert.match(await rule.getByLabel('Fajr Adhan', { exact: true }).inputValue(), /^\d{2}:\d{2}$/);
     assert.equal(await page.locator('#change-state').textContent(), 'No unpublished changes');
     await rule.getByLabel('Fajr Iqamah', { exact: true }).fill('06:45');
+    assert.equal(await page.locator('#publish').isDisabled(), true);
+    assert.match(await page.locator('#publish-help').textContent(), /Download backup/);
     const edited = await page.evaluate(() => content.overrides.at(-1).times);
     assert.deepEqual(edited, { fajr_iqamah: '06:45' });
     await page.getByRole('button', { name: 'Friday prayers', exact: true }).click();
@@ -92,6 +95,8 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await page.getByRole('button', { name: 'Page content', exact: true }).click();
     await page.locator('.general-settings > summary').click();
     await page.getByLabel('Welcome message', { exact: true }).fill('A warm welcome to our community.');
+    assert.equal(await page.locator('#publish').isEnabled(), true);
+    assert.match(await page.locator('#publish-help').textContent(), /Ready to publish/);
     await page.getByRole('button', { name: 'Publish changes', exact: true }).click();
     await page.getByRole('button', { name: 'Yes, publish changes', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('#change-state').textContent === 'No unpublished changes');
@@ -108,6 +113,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await page.locator('#login-panel').waitFor({ state: 'visible' });
     assert.equal(await page.getByLabel('Welcome message', { exact: true }).inputValue(), 'Keep this edit after a conflict.');
     assert.equal(await page.locator('#publish').isDisabled(), true);
+    assert.match(await page.locator('#publish-help').textContent(), /Sign in with the admin access code/);
     await page.screenshot({ path: path.join(__dirname, '../test-results/admin-desktop.png'), fullPage: true });
 
     const mobile = await context.newPage(); await mobile.setViewportSize({ width: 390, height: 844 });

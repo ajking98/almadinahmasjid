@@ -14,7 +14,14 @@ function updateState() {
   $('change-state').textContent = dirty() ? 'You have unpublished changes' : 'No unpublished changes';
   $('publish').disabled = !authenticated || !dirty() || busy;
   $('discard').disabled = !dirty() || busy;
-  $('mode').textContent = authenticated ? 'Editor unlocked · Preview your changes before publishing.' : 'Preview mode · Explore freely. Changes are not published.';
+  const reason = !apiUrl ? 'Publishing has not been activated. Your edits stay in this tab; use More → Download backup to keep a copy.'
+    : !authenticated ? 'Sign in with the admin access code to publish. Your edits stay in this tab.'
+    : busy ? 'Saving your changes…'
+    : !dirty() ? 'Make a change to enable Publish.' : 'Ready to publish. Preview your changes first.';
+  $('publish-help').textContent = reason;
+  $('publish').title = reason;
+  $('mode').textContent = !apiUrl ? 'Preview only · Publishing has not been activated yet.'
+    : authenticated ? 'Editor unlocked · Preview your changes before publishing.' : 'Preview mode · Sign in to publish changes.';
   $('logout').hidden = false;
   $('logout').textContent = authenticated ? 'Lock editor' : 'Sign in';
 }
