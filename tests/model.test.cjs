@@ -78,3 +78,13 @@ test('After sunset is accepted only for Maghrib iqamah', () => {
     assert.throws(() => model.validate(wrong), /valid prayer times/);
   }
 });
+
+test('announcement placement is optional and boolean, with reserved carousel IDs', () => {
+  const data = copy(); delete data.sections[0].announcement; model.validate(data);
+  data.sections[0].announcement = false; model.validate(data);
+  data.sections[0].announcement = 'yes'; assert.throws(() => model.validate(data), /placement/);
+  data.sections[0].announcement = true;
+  for (const id of ['announcements', 'announcements-heading', 'announcements-slides']) {
+    data.sections[0].id = id; assert.throws(() => model.validate(data), /unique/);
+  }
+});

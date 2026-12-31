@@ -16,10 +16,11 @@
     if (!data.friday || typeof data.friday.description !== 'string' || !['khutbah', 'announcements', 'iqamah'].every(key => clock(data.friday[key]))) throw Error('Enter valid Friday times and a schedule description.');
     if (!(minutes(data.friday.khutbah) < minutes(data.friday.announcements) && minutes(data.friday.announcements) < minutes(data.friday.iqamah))) throw Error('Friday times must be in order: khutbah, announcements, then iqamah.');
     if (!Array.isArray(data.overrides) || !Array.isArray(data.sections)) throw Error('Invalid content lists.');
-    const ids = new Set(['prayer', 'jumuah', 'app', 'next', 'date', 'times', 'note', 'hij', 'hd', 'hn', 'rd', 'rn', 'how', 'inst']);
+    const ids = new Set(['announcements', 'announcements-heading', 'announcements-slides', 'prayer', 'jumuah', 'app', 'next', 'date', 'times', 'note', 'hij', 'hd', 'hn', 'rd', 'rn', 'how', 'inst']);
     for (const section of data.sections) {
       if (!/^[a-z][a-z0-9-]*$/.test(section.id) || ids.has(section.id)) throw Error('Each section needs a unique ID.');
       ids.add(section.id);
+      if (section.announcement !== undefined && typeof section.announcement !== 'boolean') throw Error('Invalid announcement placement.');
       if (typeof section.heading !== 'string' || !section.heading.trim()) throw Error('Each section needs a heading.');
       if (typeof section.body !== 'string' || typeof section.nav !== 'string' || typeof section.visible !== 'boolean') throw Error('Invalid section text or visibility.');
       if (section.image && !safeUrl(section.image, true)) throw Error('Use a valid image address.');

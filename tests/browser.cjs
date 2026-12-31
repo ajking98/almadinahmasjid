@@ -19,7 +19,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     assert.equal(await page.locator('h1').textContent(), initial.title);
     assert.equal(await page.locator('.grill').count(), 1);
     assert.equal(await page.locator('#whatsapp figure').count(), 1);
-    assert.equal(await page.locator('footer a').getAttribute('href'), 'admin/');
+    assert.equal(await page.locator('footer a').count(), 0);
 
     await page.goto(origin + '/admin/');
     await page.locator('#setup-message').waitFor({ state: 'visible' });
@@ -48,7 +48,7 @@ const initial = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/site.js
     await section.getByLabel('Text', { exact: true }).fill('Everyone is welcome.\n\n<img src=x onerror=alert(1)>');
     await section.locator('summary').filter({ hasText: 'Menu & section options' }).click();
     await section.getByLabel('Menu label (optional)').fill('Dinner');
-    await page.locator('#sections > article').first().getByRole('checkbox', { name: 'Show Quran program for boys on website' }).uncheck();
+    await page.getByRole('checkbox', { name: 'Show Quran program for boys on website', exact: true }).uncheck();
     const popupPromise = context.waitForEvent('page');
     await page.getByRole('button', { name: 'Preview website ↗', exact: true }).click();
     const preview = await popupPromise;

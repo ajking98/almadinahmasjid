@@ -59,7 +59,8 @@
           "url": "https://controlyourtaxes.org/events/UNXdwvh2"
         }
       ],
-      "visible": true
+      "visible": true,
+      "announcement": true
     },
     {
       "id": "quran",
