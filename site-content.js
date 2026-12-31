@@ -65,9 +65,24 @@
       } else if (item.id === 'whatsapp') {
         section.classList.add('wa');
       }
-      wrap.append(copy); section.append(wrap);
+      if (item.id === 'qee-pledge-drive') {
+        section.classList.add('pledge-feature');
+        copy.prepend(node('p', 'Control Your Taxes', 'pledge-brand'));
+        const deadline = copy.querySelector('h2 + p');
+        if (deadline) deadline.classList.add('pledge-deadline');
+        const details = node('aside', undefined, 'pledge-details');
+        details.setAttribute('aria-label', 'Pledge drive event details');
+        details.append(node('p', 'You bring 5 minutes. We’ll help with the rest.', 'pledge-invite'));
+        const table = copy.querySelector('table');
+        if (table) details.append(table);
+        copy.querySelectorAll('.btn').forEach(link => details.append(link));
+        wrap.append(copy, details);
+      } else {
+        wrap.append(copy);
+      }
+      section.append(wrap);
       if (item.id === 'whatsapp' && qr && item.links.some(link => link.url === 'https://chat.whatsapp.com/Ky9WvjLVIHH30q418q5y1P')) wrap.append(qr);
-      document.querySelector('main').insertBefore(section, document.getElementById('app'));
+      document.querySelector('main').insertBefore(section, item.id === 'qee-pledge-drive' ? document.getElementById('prayer') : document.getElementById('app'));
       if (item.nav) {
         const a = node('a', item.nav); a.href = '#' + item.id; nav.append(a);
       }
