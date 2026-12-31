@@ -37,7 +37,7 @@
       section.dataset.managedContent = '';
       const wrap = node('div', undefined, 'w');
       const copy = node('div');
-      copy.append(node('h2', item.heading));
+      copy.append(node(item.id === 'qee-pledge-drive' ? 'h3' : 'h2', item.heading));
       item.body.split(/\n\s*\n/).filter(Boolean).forEach(text => {
         const paragraph = node('p', text);
         paragraph.style.whiteSpace = 'pre-line';
@@ -67,8 +67,20 @@
       }
       if (item.id === 'qee-pledge-drive') {
         section.classList.add('pledge-feature');
+        const heading = node('h2', undefined, 'announcements-heading');
+        heading.id = 'announcements-heading';
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icon.setAttribute('viewBox', '0 0 24 24');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.setAttribute('focusable', 'false');
+        const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        shape.setAttribute('d', 'M3 10v4h4l10 5V5L7 10H3Z M7 14l2 7h3l-2-6 M21 9v6');
+        icon.append(shape);
+        heading.append(icon, document.createTextNode('Announcements'));
+        section.setAttribute('aria-labelledby', heading.id);
+        wrap.append(heading);
         copy.prepend(node('p', 'Control Your Taxes', 'pledge-brand'));
-        const deadline = copy.querySelector('h2 + p');
+        const deadline = copy.querySelector('h3 + p');
         if (deadline) deadline.classList.add('pledge-deadline');
         const details = node('aside', undefined, 'pledge-details');
         details.setAttribute('aria-label', 'Pledge drive event details');
