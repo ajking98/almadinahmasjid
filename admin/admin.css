@@ -10,3 +10,5 @@
 .content-editor .done-editing{color:#fff;border-color:var(--green)}
 #publish-help{font-size:12px;line-height:1.4;color:var(--muted);margin:5px 0 0;max-width:430px}
 @media(max-width:760px){#publish-help{font-size:11px;max-width:none}.toolbar{padding-top:10px;padding-bottom:10px}main{padding-bottom:190px}footer{padding-bottom:190px}}
+
+.time-editor select{display:block;width:100%;max-width:100%;min-height:42px;margin-bottom:8px;padding:8px 6px;border:1px solid #aebdcb;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}.time-editor select:focus-visible{outline:3px solid #94bcdf;outline-offset:2px}.time-editor td.is-edited select{border-color:#227b65;background:#f1faf6}

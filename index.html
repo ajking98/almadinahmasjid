@@ -229,6 +229,7 @@ function calendar(y,m,d,cur,t){
   }catch(e){}
 }
 const needsConfirmation=(r,p)=>r.off&&!(r.fri&&p[1]===3)&&!r.confirmed.has(p[2]);
+const iqamahText=(r,p)=>r.t[p[2]]===null?"After sunset":needsConfirmation(r,p)?"Ask masjid":fmt(r.t[p[2]]);
 let timer, latestTimetable;
 addEventListener("sitecontentloaded",()=>{
   KHUTBAH=window.siteData.friday.khutbah;JUMUAH=window.siteData.friday.iqamah;
@@ -242,12 +243,12 @@ function start(T){
     const a=row(T,y,m,d), n=new Date(Date.UTC(y,m-1,d+1)), b=row(T,n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate());
     const nx=P.find(p=>p[2]>0&&a.t[p[1]]>cur), src=nx?a:b, q=nx||P[0];
     const nb=n=>fmt(n).replace(" ","\u00a0"), wait=P.find(p=>p[2]>0&&!needsConfirmation(a,p)&&a.t[p[1]]<=cur&&a.t[p[2]]>cur), jm=name(q,src)==="Jumuah";
-    const L=wait?[name(wait,a)+" adhan was at "+nb(a.t[wait[1]]),"Iqamah at "+nb(a.t[wait[2]])]:["Next: "+name(q,src)+(jm?" khutbah ":nx?" ":" tomorrow ")+nb(src.t[q[1]]),needsConfirmation(src,q)?"":"Iqamah "+nb(src.t[q[2]])];
+    const L=wait?[name(wait,a)+" adhan was at "+nb(a.t[wait[1]]),"Iqamah at "+nb(a.t[wait[2]])]:["Next: "+name(q,src)+(jm?" khutbah ":nx?" ":" tomorrow ")+nb(src.t[q[1]]),needsConfirmation(src,q)?"":src.t[q[2]]===null?"Iqamah after sunset":"Iqamah "+nb(src.t[q[2]])];
     if(wait&&name(wait,a)==="Jumuah")L[0]="Jumuah khutbah started at "+nb(a.t[wait[1]]);
     $("next").innerHTML=L.map(x=>"<span>"+x+"</span>").join("");$("next").style.opacity=1;
     const full=T[m+"-"+d]||T["2-28"];sky(cur,full.map(x=>x+a.off));calendar(y,m,d,cur,a.t);
     $("date").textContent=now.toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",month:"long",day:"numeric",year:"numeric"});
-    $("times").innerHTML=P.map(p=>`<tr class="${p===nx?"on":""}"><th scope="row">${name(p,a)}</th><td>${name(p,a)==="Jumuah"?"Khutbah ":""}${fmt(a.t[p[1]])}</td><td>${p[2]<0?"":needsConfirmation(a,p)?"Ask masjid":fmt(a.t[p[2]])}</td></tr>`).join("");
+    $("times").innerHTML=P.map(p=>`<tr class="${p===nx?"on":""}"><th scope="row">${name(p,a)}</th><td>${name(p,a)==="Jumuah"?"Khutbah ":""}${fmt(a.t[p[1]])}</td><td>${p[2]<0?"":iqamahText(a,p)}</td></tr>`).join("");
   }
   draw();clearInterval(timer);timer=setInterval(draw,30000);
 }
