@@ -49,7 +49,7 @@ function localDay() { return new Date().toLocaleDateString('en-CA', { timeZone: 
 const prayers = [['Fajr', 'fajr', 'fajr_iqamah'], ['Shuruq (sunrise)', 'shuruq'], ['Dhuhr', 'dhuhr', 'dhuhr_iqamah'], ['Asr', 'asr', 'asr_iqamah'], ['Maghrib', 'maghrib', 'maghrib_iqamah'], ['Isha', 'isha', 'isha_iqamah']];
 
 const clockValue = value => String(Math.floor((value + 1440) % 1440 / 60)).padStart(2, '0') + ':' + String((value + 1440) % 60).padStart(2, '0');
-const friendlyTime = value => { const [h, m] = value.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+const friendlyTime = value => { if (value === 'after_sunset') return 'After sunset'; const [h, m] = value.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
 function daySchedule(day, data = content) {
   if (!model.date(day)) return null;
   const [year, month, date] = day.split('-').map(Number), base = baseline[month + '-' + date] || baseline['2-28'];
@@ -57,6 +57,7 @@ function daySchedule(day, data = content) {
 }
 function shownTime(schedule, key) {
   const index = model.columns.indexOf(key);
+  if (key === 'maghrib_iqamah' && schedule.t[index] === null) return 'after_sunset';
   if (key.endsWith('_iqamah') && schedule.off && !(schedule.fri && key === 'dhuhr_iqamah') && !schedule.confirmed.has(index)) return '';
   return clockValue(schedule.t[index]);
 }
@@ -97,7 +98,8 @@ function renderRules() {
           if (!key) { cell.textContent = '—'; row.append(cell); return; }
           const base = shownTime(inherited, key), current = shownTime(published, key);
           const friday = inherited.fri && key.startsWith('dhuhr');
-          const input = document.createElement('input'); input.type = 'time'; input.value = friday ? base : (rule.times[key] || base);
+          const selected = friday ? base : (rule.times[key] || base);
+          const input = document.createElement('input'); input.type = 'time'; input.value = selected === 'after_sunset' ? '' : selected;
           input.setAttribute('aria-label', prayer + (key.endsWith('_iqamah') ? ' Iqamah' : key === 'shuruq' ? ' time' : ' Adhan'));
           input.disabled = friday;
           const note = document.createElement('small'); note.className = 'current-time'; note.textContent = friday ? 'Set in Friday prayers' : current ? 'Current: ' + friendlyTime(current) : 'Please confirm with masjid';
@@ -106,8 +108,25 @@ function renderRules() {
           function updateCell() { const changed = !friday && Object.hasOwn(rule.times, key); cell.classList.toggle('is-edited', changed); undo.hidden = !changed; }
           input.addEventListener('input', () => {
             if (input.value && input.value !== base) rule.times[key] = input.value; else delete rule.times[key];
+            if (!input.value && base === 'after_sunset') { drawTimes(); lookup(); updateState(); return; }
             updateCell(); refreshTimeTables.forEach(refresh => { if (refresh !== drawTimes) refresh(); }); lookup(); updateState();
           });
+          if (key === 'maghrib_iqamah') {
+            const timing = document.createElement('select'); timing.setAttribute('aria-label', 'Maghrib iqamah timing');
+            [['fixed', 'Set a time'], ['after_sunset', 'After sunset']].forEach(([value, text]) => { const option = document.createElement('option'); option.value = value; option.textContent = text; timing.append(option); });
+            timing.value = selected === 'after_sunset' ? 'after_sunset' : 'fixed'; input.hidden = selected === 'after_sunset';
+            timing.addEventListener('change', () => {
+              if (timing.value === 'after_sunset') {
+                if (base === 'after_sunset') delete rule.times[key]; else rule.times[key] = 'after_sunset';
+              } else {
+                const [, month, day] = rule.start.split('-').map(Number), raw = baseline[month + '-' + day] || baseline['2-28'];
+                const value = base && base !== 'after_sunset' ? base : raw[model.columns.indexOf(key)].padStart(5, '0');
+                if (value === base) delete rule.times[key]; else rule.times[key] = value;
+              }
+              drawTimes(); refreshTimeTables.forEach(refresh => { if (refresh !== drawTimes) refresh(); }); lookup(); updateState();
+            });
+            cell.append(timing);
+          }
           cell.append(input, note, undo); updateCell(); row.append(cell);
         });
         body.append(row);

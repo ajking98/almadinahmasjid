@@ -4,6 +4,7 @@
   const clock = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
   const date = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && !isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
   const minutes = value => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+  const relativeTime = (field, value) => field === 'maghrib_iqamah' && value === 'after_sunset';
   function safeUrl(value, image = false) {
     if (typeof value !== 'string' || /[\u0000-\u0020\\]/.test(value)) return false;
     if (/^(?!\/\/)[\w./-]+(?:[?#][^\s]*)?$/.test(value) && !value.startsWith('/')) return true;
@@ -29,7 +30,7 @@
     for (const rule of data.overrides) {
       if (!date(rule.start) || !date(rule.end) || rule.end < rule.start) throw Error('Choose a valid start and end date for each prayer-time change.');
       if (!rule.times || !Object.keys(rule.times).length) throw Error('Set at least one time for each date range.');
-      for (const [key, value] of Object.entries(rule.times)) if (!columns.includes(key) || !clock(value)) throw Error('Enter valid prayer times.');
+      for (const [key, value] of Object.entries(rule.times)) if (!columns.includes(key) || !(clock(value) || relativeTime(key, value))) throw Error('Enter valid prayer times.');
     }
     return data;
   }
@@ -39,7 +40,7 @@
     for (const rule of data.overrides) if (key >= rule.start && key <= rule.end) {
       for (const [field, value] of Object.entries(rule.times)) {
         const index = columns.indexOf(field);
-        if (index !== -1 && clock(value)) { result[index] = minutes(value); confirmed.add(index); }
+        if (index !== -1 && (clock(value) || relativeTime(field, value))) { result[index] = relativeTime(field, value) ? null : minutes(value); confirmed.add(index); }
       }
     }
     return { times: result, confirmed };
@@ -53,7 +54,7 @@
     if (fri) { result.times[3] = minutes(data.friday.khutbah); result.times[4] = minutes(data.friday.iqamah); }
     return { t: result.times, off, fri, confirmed: result.confirmed };
   }
-  const api = { columns, clock, date, minutes, safeUrl, validate, applyRules, schedule };
+  const api = { columns, clock, date, minutes, relativeTime, safeUrl, validate, applyRules, schedule };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MasjidCMS = api;
 })(typeof window === 'undefined' ? globalThis : window);

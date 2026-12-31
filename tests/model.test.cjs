@@ -53,3 +53,28 @@ test('the shared current schedule includes DST corrections, overrides, and Frida
   assert.equal(friday.t[4], model.minutes(data.friday.iqamah));
   assert.equal(model.schedule(base, data, 2027, 4, 1).t[1], 400);
 });
+test('January 2027 schedule replaces Isha only from its effective date and preserves Friday prayers', () => {
+  const base = [370, 390, 460, 760, 810, 920, 975, 1040, 1047, 1120, 1160];
+  const old = model.schedule(base, initial, 2026, 12, 31);
+  assert.equal(old.t[10], 1155);
+  assert.equal(old.t[8], base[8]);
+  const friday = model.schedule(base, initial, 2027, 1, 1);
+  assert.deepEqual([friday.t[1], friday.t[4], friday.t[6], friday.t[8], friday.t[10]], [400, 850, 990, null, 1170]);
+  assert.equal(friday.t[3], 810);
+  const saturday = model.schedule(base, initial, 2027, 1, 2);
+  assert.deepEqual([saturday.t[1], saturday.t[4], saturday.t[6], saturday.t[8], saturday.t[10]], [400, 810, 990, null, 1170]);
+  for (const index of [0, 2, 3, 5, 7, 9]) assert.equal(saturday.t[index], base[index]);
+  const spring = model.schedule(base, initial, 2027, 3, 9);
+  assert.equal(spring.off, -60);
+  assert.equal(spring.t[8], null);
+  assert.equal(spring.confirmed.has(8), true);
+  assert.equal(spring.t[10], 1170);
+});
+test('After sunset is accepted only for Maghrib iqamah', () => {
+  const data = copy(); data.overrides = [{ start: '2027-01-01', end: '2027-01-02', times: { maghrib_iqamah: 'after_sunset' } }];
+  assert.equal(model.validate(data), data);
+  for (const field of ['maghrib', 'isha_iqamah', 'fajr_iqamah']) {
+    const wrong = copy(); wrong.overrides = [{ start: '2027-01-01', end: '2027-01-02', times: { [field]: 'after_sunset' } }];
+    assert.throws(() => model.validate(wrong), /valid prayer times/);
+  }
+});
