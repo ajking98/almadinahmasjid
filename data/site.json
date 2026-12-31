@@ -11,7 +11,7 @@
   },
   "overrides": [
     {
-      "label": "Isha iqamah — until further notice",
+      "label": "Isha iqamah \u2014 until further notice",
       "start": "2026-12-30",
       "end": "2026-12-31",
       "times": {
@@ -32,6 +32,35 @@
     }
   ],
   "sections": [
+    {
+      "id": "qee-pledge-drive",
+      "nav": "QEE pledge drive",
+      "heading": "QEE pledge drive after Jumuah prayer",
+      "body": "Last chance: pledges close January 3.\n\nJoin Control Your Taxes at Al-Madinah Masjid. Volunteers will help you sign up and learn how to redirect tax dollars to causes you care about, using taxes you already pay. Allow about 5 minutes.\n\nLocation: Al-Madinah Masjid, 6014 Goshen Springs Rd, Norcross, GA 30071.\n\nBring your last Georgia Form 500 (lines 15c and 16), and Social Security numbers for you and your spouse.",
+      "image": "",
+      "imageAlt": "",
+      "rows": [
+        {
+          "label": "Date",
+          "value": "Friday, January 1, 2027"
+        },
+        {
+          "label": "Time",
+          "value": "1:45\u20133:00 PM"
+        },
+        {
+          "label": "Pledges close",
+          "value": "January 3, 2027"
+        }
+      ],
+      "links": [
+        {
+          "label": "Details and RSVP",
+          "url": "https://controlyourtaxes.org/events/UNXdwvh2"
+        }
+      ],
+      "visible": true
+    },
     {
       "id": "quran",
       "nav": "Quran program",
