@@ -59,14 +59,14 @@ test('January 2027 schedule replaces Isha only from its effective date and prese
   assert.equal(old.t[10], 1155);
   assert.equal(old.t[8], base[8]);
   const friday = model.schedule(base, initial, 2027, 1, 1);
-  assert.deepEqual([friday.t[1], friday.t[4], friday.t[6], friday.t[8], friday.t[10]], [400, 850, 990, null, 1170]);
+  assert.deepEqual([friday.t[1], friday.t[4], friday.t[6], friday.t[8], friday.t[10]], [400, 850, 990, 1069, 1170]);
   assert.equal(friday.t[3], 810);
   const saturday = model.schedule(base, initial, 2027, 1, 2);
-  assert.deepEqual([saturday.t[1], saturday.t[4], saturday.t[6], saturday.t[8], saturday.t[10]], [400, 810, 990, null, 1170]);
+  assert.deepEqual([saturday.t[1], saturday.t[4], saturday.t[6], saturday.t[8], saturday.t[10]], [400, 810, 990, 1069, 1170]);
   for (const index of [0, 2, 3, 5, 7, 9]) assert.equal(saturday.t[index], base[index]);
   const spring = model.schedule(base, initial, 2027, 3, 9);
   assert.equal(spring.off, -60);
-  assert.equal(spring.t[8], null);
+  assert.equal(spring.t[8], 1069);
   assert.equal(spring.confirmed.has(8), true);
   assert.equal(spring.t[10], 1170);
 });
